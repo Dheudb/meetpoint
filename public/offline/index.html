@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>碰个面 · 上海双人约饭助手</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><img src="../logo.svg" width="43" height="40" alt="">碰个面</div>
+ <span class="city"><i data-icon="pin"></i>上海</span>
+ <div class="spacer"></div><button id="online">实时规划</button>
+ <button id="saved"><i data-icon="heart"></i>我的收藏<span id="num"></span></button>
+ <button id="help"><i data-icon="info"></i>使用说明</button>
+</div></header>
+<div class="wrap">
+ <section class="hero">
+  <div><h1>同时出发，<em>刚好碰面</em></h1>
+  <p>选好两人的出发地，看看在哪儿约饭能少等一会儿。</p></div>
+  <img class="sky" alt="" src="../skyline.svg">
+ </section>
+ <main>
+  <aside>
+   <div class="row"><h2><i data-icon="sliders"></i>出发设置</h2><button id="reset"><i data-icon="reset"></i>重置</button></div>
+   <div id="people"></div>
+   <div class="row departure"><label for="depart"><i data-icon="clock"></i>同时出发</label><input type="time" id="depart" required value="18:00"></div>
+   <button id="best" class="primary"><i data-icon="route"></i>查看首选路线</button>
+   <p class="note">更改设置后自动更新推荐</p>
+  </aside>
+  <section id="results">
+   <div class="row heading"><h2>离线推荐 <small id="count"></small></h2>
+    <label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="排序方式"><option>综合推荐</option><option>时间差最小</option><option>更快碰面</option></select><i data-icon="down"></i></label>
+   </div>
+   <div id="filters"></div>
+   <p id="warning" hidden></p>
+   <div id="cards" aria-live="polite"></div>
+   <button id="more"></button>
+   <p class="note">行程为离线估算，未计入实时路况和临时运营调整。</p>
+  </section>
+ </main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-inner">
+ <div class="row"><h2 id="modal-title"></h2><button class="close" aria-label="关闭" autofocus><i data-icon="x"></i></button></div>
+ <div id="content"></div>
+</div></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="metro.js"></script><script src="places.js"></script><script src="planner.js"></script>
+<script src="art.js"></script><script src="../shared.js"></script><script src="ui.js"></script>
+</body>
+</html>

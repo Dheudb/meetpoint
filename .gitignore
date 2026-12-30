@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.archive/
+node_modules/
+coverage/
+dist/
+*.log
+*.zip
+*.bundle
+*.pem
+*.key
+*.pfx
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

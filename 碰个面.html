@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>碰个面 · 上海双人约饭助手</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0NCI+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNiAxNyAyMSkiPjxwYXRoIGZpbGw9IiMyODVkZmEiIGQ9Ik0xNyA0MUMxNCAzOSAyIDI2IDIgMTdhMTUgMTUgMCAwIDEgMzAgMGMwIDktMTIgMjItMTUgMjRaIi8+PHBhdGggZD0iTTEwIDE2cTQgNiAxMCAxIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgxNyAzMyAyNCkiPjxwYXRoIGZpbGw9IiNmZjgzM2MiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGQ9Ik0zMiA0M0MyNyAzOCAxOCAyNyAxOCAyMGExNCAxNCAwIDEgMSAyOCAwYzAgOC0xMCAxOS0xNCAyM1oiLz48cGF0aCBkPSJNMjYgMjBxNiA2IDEyLTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjwvc3ZnPgo=">
+<style>*{box-sizing:border-box}
+:root{--blue:#285dec;--dark:#162441;--muted:#63728c;--line:#e3e8f0;--paper:#f5f7fc;color:var(--dark);background:var(--paper);font:15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body,p,h1,h2,h3{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;transition:color .16s,background .16s,border-color .16s}
+button:hover{color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8eb4fa;outline-offset:2px}
+[hidden]{display:none!important}
+.icon{width:18px;height:18px;flex:none}
+.wrap{width:min(1136px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.nav,.row,h2,h3,.brand,.city,.sort,.location,.address,.times,.times>div,.gap,.title,.option,.departure label,.search,.duration{display:flex;align-items:center}
+.nav{height:72px;gap:29px}
+.brand{font-weight:900;font-size:25px;letter-spacing:-1px;gap:7px}
+.city{gap:5px;border-left:1px solid #d8deea;padding-left:21px;margin-left:-8px;font-size:14px;color:#425371;font-weight:600}
+.city svg{color:var(--blue);width:16px}
+.spacer{flex:1}
+.nav button{font-size:14px;gap:8px;font-weight:500}
+#num:empty{display:none}
+.hero{height:184px;position:relative;display:flex;align-items:center}
+.hero>div{position:relative;z-index:1}
+h1{font-size:clamp(33px,3.2vw,44px);font-weight:900;letter-spacing:-1px;line-height:1.34}
+em{font-style:normal;color:var(--blue);position:relative;white-space:nowrap}
+em:after{content:"";position:absolute;left:1%;right:0;bottom:-.14em;height:.21em;border-radius:50%;border-top:5px solid #ffb852;transform:rotate(-2deg);z-index:-1}
+.hero p{color:#5d6d89;margin-top:14px;font-size:15px}
+.sky{position:absolute;right:-1%;bottom:2px;width:58%;height:96%}
+main{display:grid;grid-template-columns:34% minmax(0,1fr);align-items:start;gap:32px;padding-bottom:64px}
+aside,article,dialog{border-radius:20px;background:white;border:1px solid var(--line);box-shadow:0 4px 14px #26397006}
+aside{padding:23px 25px 16px}
+.row,.title{justify-content:space-between}
+h2{font-size:21px;gap:10px;font-weight:750}
+h2 .icon{color:var(--blue);width:22px;height:22px}
+#reset{font-size:14px;color:var(--muted)}
+#reset:hover,.adjust:hover{color:var(--blue)}
+#reset .icon,.adjust .icon{width:15px}
+.p0{--accent:#285dec;--pale:#eef4ff;--tint:#a6c0ff}
+.p1{--accent:#ed7026;--pale:#fff5eb;--tint:#ffbf96}
+.person-block{border-bottom:1px solid var(--line);padding:20px 0 17px}
+h3{gap:9px;font-size:16px}
+.person{display:inline-grid;place-items:center;font:bold 14px Arial;color:white;background:var(--accent);border-radius:50%;width:24px;height:24px;flex:none}
+.origin{width:100%;border-radius:11px;border:1px solid #d9e1ed;height:45px;justify-content:flex-start;padding:0 12px;gap:8px;margin:12px 0 2px}
+.origin:hover{border-color:var(--tint);color:var(--dark)}
+.origin strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:15px;font-weight:600}
+.origin .icon{color:var(--accent)}
+.origin .icon:last-child{margin-left:auto;color:#7d8aa1;width:16px}
+.option{gap:9px;margin-top:12px;font-size:14px}
+.option span{color:#526079;width:30%;min-width:72px}
+.option button{flex:1;height:36px;font-weight:500;color:#53617a;background:#f6f8fb;border:1px solid transparent;border-radius:9px}
+.option button[aria-pressed=true],.option button:hover{background:var(--pale);color:var(--accent);border-color:var(--tint);font-weight:600}
+.adjust{font-size:13px;margin:10px 0 0;color:#697a96;display:flex;justify-content:flex-end;gap:4px;width:100%}
+.adjust b{font-weight:600;color:var(--accent)}
+.adjust svg{width:13px;margin-left:2px}
+.departure{margin:18px 0;font-size:15px;font-weight:600}
+.departure label{gap:7px}
+.departure input{font-weight:600;min-width:106px;background:#fff;padding:6px 10px;border:1px solid #dce2ed;border-radius:9px;cursor:pointer}
+.primary{border-radius:12px;background:var(--blue);color:white;height:48px;width:100%;font-size:16px;font-weight:650;gap:9px;box-shadow:0 5px 12px #245aff22}
+.primary:hover{background:#164bd9;color:white}
+.note{margin:11px 0 0;color:#77869e;font-size:13px;text-align:center}
+.heading{height:36px}
+small{font-size:13px;font-weight:400;color:#728099}
+.sort{gap:6px;color:#43536d;position:relative;font-size:14px}
+.sort select{appearance:none;border:none;background:none;padding:5px 21px 5px 25px;z-index:1;font-weight:500}
+.sort .icon{width:16px;position:absolute;pointer-events:none}
+.sort .icon:last-child{right:0}
+#filters{display:flex;gap:10px;margin:15px 0 18px}
+#filters button{background:#fff;border:1px solid #e1e6ef;color:#4b5b73;font-size:14px;border-radius:24px;padding:7px 18px;font-weight:500}
+#filters button:hover{border-color:#91afff}
+#filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+article{display:flex;align-items:center;gap:20px;padding:18px;position:relative;cursor:pointer;margin-bottom:15px;transition:box-shadow .2s,border-color .2s}
+article:first-child{border-color:#a8c2ff;box-shadow:0 4px 14px #295bdd0a}
+article:hover{box-shadow:0 6px 22px #213b7811;border-color:#92b0fe}
+.art{width:23%;max-width:158px;aspect-ratio:1.12;position:relative;flex:none;border-radius:13px;overflow:hidden}
+.art>svg{height:100%;width:100%;display:block}
+.art span{position:absolute;top:0;left:0;display:flex;align-items:center;gap:4px;background:#265cf0;color:white;padding:5px 10px;font-weight:600;font-size:13px;border-radius:0 0 12px 0}
+.art span .icon{width:14px}
+.summary{flex:1;min-width:0}
+.title{justify-content:flex-start;gap:10px}
+.title h3{font-size:21px;font-weight:750;line-height:1.32}
+.title span{color:#637591;background:#f1f4f9;padding:2px 7px;font-size:12px;border-radius:6px;white-space:nowrap}
+.location{color:#6a7991;gap:4px;margin:7px 0 21px;font-size:14px}
+.location svg{width:15px}
+.times{gap:18px}
+.times>div{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:0 5px;font-size:13px;white-space:nowrap}
+.times>div+div{padding-left:19px;border-left:1px solid var(--line)}
+.times .person{width:20px;height:20px;font-size:12px}
+.times b:not(.person){font-size:21px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.times small{grid-column:2/4;font-size:13px;margin-top:3px}
+.heart{position:absolute;right:17px;top:14px;padding:5px;color:#94a1b7}
+.heart .icon{width:21px;height:21px}
+.heart:hover,.heart[aria-pressed=true]{color:#f26859}
+.heart[aria-pressed=true] svg{fill:currentColor}
+.action{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:18px;margin:0 3px 7px 0}
+.gap{padding:5px 10px;background:#e9f8f2;color:#0a8466;border-radius:8px;font-size:13px;gap:5px;font-weight:600;white-space:nowrap}
+.gap .icon{width:15px}
+.gap.late{background:#fff3e1;color:#ae5a14}
+.detail{color:var(--blue);font-weight:600;gap:7px;font-size:14px}
+.detail:hover{text-decoration:underline}
+#more{display:flex;margin:22px auto;color:var(--blue);font-size:14px}
+#warning{background:#fff0d9;color:#985513;padding:10px 14px;font-size:14px;margin-bottom:15px;border-radius:10px}
+dialog{width:min(490px,94%);max-width:100%;max-height:90dvh;padding:0;color:inherit;border:0;overscroll-behavior:contain;box-shadow:0 20px 100px #11224430}
+dialog::backdrop{background:#0f213759;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.modal-inner{padding:24px}
+.close{border-radius:50%;background:var(--paper);height:32px;width:32px}
+#content{margin-top:16px}
+.hint,.help p,#favorites p{font-size:14px;line-height:1.75;color:var(--muted);margin:9px 0 15px}
+.address{gap:6px}
+.address svg{color:var(--blue)}
+.highlight{padding:11px 13px;background:#edf3ff;color:#2156da;font-weight:600;border-radius:9px;font-size:14px}
+.leg{padding:15px 0 13px;border-bottom:1px solid var(--line)}
+.leg strong{display:block;color:var(--accent);margin:7px 0 7px 32px;font-size:14px}
+ol{padding-left:32px;font-size:14px;color:#50607c;margin:0}
+li{padding:2px 0}
+.search,.duration input,textarea{border:1px solid #c9d4ec;padding:10px 14px;border-radius:10px;gap:10px}
+.search:focus-within{border-color:var(--blue)}
+.search input{border:0;outline:0;width:100%;min-width:0}
+.duration{gap:10px;margin:18px 0}
+.duration input{width:94px}
+textarea{width:100%;height:110px}
+.choices{height:min(50dvh,456px);overflow:auto}
+.choices button,#favorites .row{display:flex;width:100%;text-align:left;justify-content:flex-start;padding:10px 2px;gap:10px;border-bottom:1px solid var(--line)}
+.choices svg:first-child{color:#73839d}
+.choices small,#favorites small{display:block;margin-top:3px}
+#favorites .row{position:relative}
+#favorites button[data-detail]{display:block;text-align:left;flex:1}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#182b48;color:white;padding:11px 20px;border-radius:14px}
+@media(min-height:800px) and (min-width:981px){aside{position:sticky;top:18px}}
+@media(max-width:1120px){
+ main{gap:21px;grid-template-columns:35% minmax(0,1fr)}
+ aside{padding:18px}
+ article{padding:15px;gap:13px}
+ .art{width:22%;aspect-ratio:1}
+ .times{gap:10px}
+ .times>div+div{padding-left:10px}
+ .title h3{font-size:18px}
+ .sky{width:54%}
+ .hero{height:160px}
+}
+@media(max-width:980px){
+ .wrap{width:95%}
+ main{grid-template-columns:315px minmax(0,1fr);gap:15px}
+ .title span{display:none}
+ #filters{gap:6px}
+ #filters button{padding:7px 11px}
+ article{display:grid;grid-template-columns:26% 1fr;gap:10px 15px}
+ .art{width:100%;height:110px}
+ .action{flex-direction:row;justify-content:space-between;align-items:center;grid-column:1/-1;margin:0}
+ .summary{padding-right:14px}
+ .title h3{padding-right:18px}
+ .location{margin:4px 0 10px;font-size:13px}
+ .heart{right:9px;top:8px}
+ .hero p{font-size:14px}
+ .sky{width:50%}
+}
+@media(max-width:780px){
+ .wrap{width:min(92%,580px)}
+ main{display:block}
+ .nav{height:60px;gap:17px}
+ .brand{font-size:21px;gap:3px}
+ .brand img{width:34px}
+ .city{padding-left:11px;margin-left:-4px}
+ .nav button{font-size:13px;gap:4px}
+ .hero{display:block;height:auto;text-align:center;padding-top:23px}
+ .hero p{margin-top:10px;font-size:13px}
+ .sky{width:95%;height:auto;position:static;display:block;margin:6px auto 0}
+ h1{font-size:clamp(26px,8vw,37px)}
+ h2{font-size:19px}
+ .person-block{padding:14px 0 12px}
+ .option{margin-top:8px}
+ .origin{margin-top:9px;height:42px}
+ .adjust{margin-top:7px}
+ .departure{margin:13px 0}
+ #results{margin-top:23px;scroll-margin-top:12px}
+ #filters{margin:10px 0 15px;justify-content:space-between}
+ #filters button{font-size:13px;padding:6px 0;flex:1 0 auto}
+ .art{height:105px}
+ .times b:not(.person){font-size:18px}
+ .modal-inner{padding:19px}
+}
+@media(max-width:500px){
+ .nav{gap:12px}
+ .city{font-size:12px;border:0;padding:0;gap:1px}
+ .city svg{width:13px}
+ .nav button{font-size:12px}
+ .nav .icon{width:15px}
+ #num{display:none}
+ .hero p{font-size:12px}
+ article{padding:12px;gap:11px}
+ .heart{right:6px}
+ .title h3{font-size:17px}
+ .summary{padding:0}
+ .art{height:100%}
+ .times>div{gap:0 3px;font-size:12px}
+ .times .person{width:18px;height:18px;font-size:11px}
+ .times small{font-size:12px}
+ .times{gap:7px}
+ .times>div+div{padding-left:7px}
+ .gap{font-size:12px}
+}
+@media(max-width:370px){
+ .city{display:none}
+ .times{gap:4px}
+ .times>div+div{padding-left:4px}
+ .option span{width:26%}
+ .option{gap:6px}
+ #filters button{font-size:12px}
+ .nav{gap:9px}
+}
+#online{color:var(--blue);font-weight:600}
+@media(max-width:560px){.nav .city{display:none}.nav{gap:9px}.nav button{white-space:nowrap}.nav button svg{display:none}.brand{white-space:nowrap}}
+@media(max-width:360px){.nav{gap:6px}.brand{font-size:17px}.brand img{width:26px}}</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0NCI+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNiAxNyAyMSkiPjxwYXRoIGZpbGw9IiMyODVkZmEiIGQ9Ik0xNyA0MUMxNCAzOSAyIDI2IDIgMTdhMTUgMTUgMCAwIDEgMzAgMGMwIDktMTIgMjItMTUgMjRaIi8+PHBhdGggZD0iTTEwIDE2cTQgNiAxMCAxIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgxNyAzMyAyNCkiPjxwYXRoIGZpbGw9IiNmZjgzM2MiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGQ9Ik0zMiA0M0MyNyAzOCAxOCAyNyAxOCAyMGExNCAxNCAwIDEgMSAyOCAwYzAgOC0xMCAxOS0xNCAyM1oiLz48cGF0aCBkPSJNMjYgMjBxNiA2IDEyLTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjwvc3ZnPgo=" width="43" height="40" alt="">碰个面</div>
+ <span class="city"><i data-icon="pin"></i>上海</span>
+ <div class="spacer"></div><button id="online">实时规划</button>
+ <button id="saved"><i data-icon="heart"></i>我的收藏<span id="num"></span></button>
+ <button id="help"><i data-icon="info"></i>使用说明</button>
+</div></header>
+<div class="wrap">
+ <section class="hero">
+  <div><h1>同时出发，<em>刚好碰面</em></h1>
+  <p>选好两人的出发地，看看在哪儿约饭能少等一会儿。</p></div>
+  <img class="sky" alt="" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjgwIDE4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiODUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZlNGFhIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDI9Ii44IiB5Mj0iLjUiPjxzdG9wIHN0b3AtY29sb3I9IiM3OGM5ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNTY5ZGMiLz48L2xpbmVhckdyYWRpZW50PgogPHBhdHRlcm4gaWQ9ImdsYXNzIiB3aWR0aD0iNyIgaGVpZ2h0PSI2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cmVjdCB3aWR0aD0iNyIgaGVpZ2h0PSI2IiBmaWxsPSIjOTVjYWZmIi8+PHBhdGggZD0iTTEgMHY2TTQgMHY2IiBzdHJva2U9IiM0NTg4ZTMiIHN0cm9rZS13aWR0aD0iMS40Ii8+PC9wYXR0ZXJuPgogPHBhdHRlcm4gaWQ9IndpbiIgd2lkdGg9IjciIGhlaWdodD0iOCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTIgMHY1IiBzdHJva2U9IiM0MjdiZGQiIHN0cm9rZS13aWR0aD0iMyIvPjwvcGF0dGVybj4KIDxwYXR0ZXJuIGlkPSJjYXIiIHdpZHRoPSI4NCIgaGVpZ2h0PSIyOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHJlY3Qgd2lkdGg9Ijg0IiBoZWlnaHQ9IjI5IiBmaWxsPSIjZmNmZGZmIi8+CiA8cGF0aCBkPSJNMCAyMWg4NCIgc3Ryb2tlPSIjMjg2MmRlIiBzdHJva2Utd2lkdGg9IjUiLz48cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iMTUiIGhlaWdodD0iMjIiIHJ4PSIyIiBmaWxsPSIjYWRkYmZmIiBzdHJva2U9IiMzNTYxYmUiLz4KIDxwYXRoIGQ9Ik0xMS41IDV2MjFNODAgMHYyOCIgc3Ryb2tlPSIjMzg2NmJjIi8+PHBhdGggZD0iTTYgMTFoNG0zIDBoNG03IDBoMTVtMyAwaDE0bTMgMGgxNSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2U9IiMyNTRlYTgiLz48L3BhdHRlcm4+CiA8ZyBpZD0idHJlZSI+PHBhdGggZD0iTTAgMGMtMTMtNS0xMS0xNi02LTE5cTctMjEgMTYgMVExNy00IDAgMCIgZmlsbD0iIzc1Y2RhOCIvPjxwYXRoIGQ9Ik0wIDh2LTIybTAgOCA1LTUiIHN0cm9rZT0iIzM0NmI4OSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48L2c+CiA8ZyBpZD0icGluIj48cGF0aCBkPSJNMCAxMnEtMTctMTctMTctMjdhMTcgMTcgMCAxIDEgMzQgMHEwIDEwLTE3IDI3WiIvPjxjaXJjbGUgY3g9IjAiIGN5PSItMTUiIHI9IjYiIGZpbGw9IndoaXRlIi8+PC9nPgogPGcgaWQ9ImNsb3VkIiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTAgMHEyLTkgMTMtOWM1LTIwIDMzLTE5IDM4IDBxMTUtNCAyMCA5WiIvPjxwYXRoIGQ9Ik0tNiAwaDgwIiBzdHJva2U9IiNjMmRhZmEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PC9nPgo8L2RlZnM+CjxjaXJjbGUgY3g9IjM5MCIgY3k9Ijg5IiByPSI1NyIgZmlsbD0idXJsKCNzdW4pIi8+Cjx1c2UgaHJlZj0iI2Nsb3VkIiB4PSI0MTUiIHk9IjUxIi8+PHVzZSBocmVmPSIjY2xvdWQiIHg9IjE2NyIgeT0iNzAiLz48dXNlIGhyZWY9IiNjbG91ZCIgeD0iNTQwIiB5PSI5NCIvPgo8cGF0aCBkPSJNMjUgMTI4cTY3LTY0IDExOS0zMnQ5MS01UTI5NSA0IDM1MCAzN3QxODUgMzciIHN0cm9rZT0iIzcxYTFmNCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI0IDciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8ZyBzdHJva2U9IiMyYzVkYzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjgiPjxwYXRoIGQ9Ik0yMDYgMzVxNyAwIDEwIDUgMS03IDktOG0tMjggMTVxNSAwIDcgNCAxLTUgNy02bTI3Mi0yMHE2LTIgMTAgNCAxLTYgOC04Ii8+PC9nPgo8cGF0aCBmaWxsPSIjY2NlNmZmIiBkPSJNNTUgMTQ5di0yMWgxM3YtMThoMTR2OGgxOFY5MmgxMnYxNmgxN3YtOGgxOHYxMGgyOVY4N2gxOHYxNmgxM1Y3OWgxN3YxMmgxNlY2MmgxNHYxOWg0OHYyMmgyNVY2NWg5VjU1aDEwdjQxaDI1VjgxaDEyVjYzaDE1djE5aDI1djE2aDM4Vjc2aDEzdi05aDEwdjE0aDE2djE0aDE5di04aDI0djIzaDE5di04aDI0djE2aDI5di0xMGg4djQxWiIvPgo8ZyBmaWxsPSIjOTRjNWZiIj48cGF0aCBkPSJNNzcgMTUxdi0yNmgyNXYtMTNoMTl2MTJoMTlWODhoMTd2MjNoMTJ2LTdoMTR2LTdoMTh2MjdoMTdWOTdoMTRWNzhoMTd2MjZoMjN2NDVtNDkgMFY5OWgxN1Y4MGgxNHYyN2gzOHYtOWgzMHYtOGg0MXYtOGgyMnYxOWgxNVY1NWgxMnY1MmgxNHYtNmgyMHYxNWgxN3YtOWgxNnY5aDEwVjk2aDExdjM2aDE1djE5WiIvPjwvZz4KPHBhdGggZD0iTTIxOCAxMjlWOTBoMTZ2MzltLTY2IDd2LTI1aDM0djI1bTI1NC0xVjkwaDIydjQ1bTQwLTJ2LTMwaDI1djMwIiBmaWxsPSJ1cmwoI3dpbikiLz4KPCEtLSBPcmllbnRhbCBQZWFybCAtLT4KPGcgc3Ryb2tlPSIjMjg1OGI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTI5MiA1djY2IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjg5IDM5aDZ2NThoLTZ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMjc4IDEzOWwxMS00NWg2bDEzIDQ1bS0xNi00NXY0OCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0yODggNjR2NDJtOC00MnY0MiIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxjaXJjbGUgY3g9IjI5MiIgY3k9IjM2IiByPSI0IiBmaWxsPSIjZmY4NzRlIi8+PGNpcmNsZSBjeD0iMjkyIiBjeT0iNTciIHI9IjEyIiBmaWxsPSIjZmE3OTUwIi8+CjxjaXJjbGUgY3g9IjI5MiIgY3k9IjEwMiIgcj0iMTgiIGZpbGw9IiNmZjg3NjEiLz4KPHBhdGggZD0iTTI4MiA1NGgyMG0tMjUgNDNoMzBtLTMyIDhoMzRNMjgxIDYwaDIyIiBzdHJva2U9IiNmZmY2ZDciIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNMjgwIDU3aDI0bS0zMCA0NGgzNiIgc3Ryb2tlLXdpZHRoPSIzIi8+CjwvZz4KPCEtLSBMdWppYXp1aSAtLT4KPHBhdGggZD0iTTM1NCAxMjlsMTEtMTA1IDIzLTYgMTIgMTExWiIgZmlsbD0iIzQ0N2VlNCIvPgo8cGF0aCBkPSJNMzY1IDI0bDE0IDIgMyAxMDNoLTI3WiIgZmlsbD0idXJsKCNnbGFzcykiLz4KPHBhdGggZD0iTTM2OCAzMGwxNy00IDIgMTItMjAgM1oiIGZpbGw9IiNmZmYyYzkiLz4KPHBhdGggZD0iTTMzOSAxMzBWODloNFY3NmgzVjY1aDNWNTVoNFY0M2gydjEyaDR2MTBoM3YxMWgzdjEzaDR2NDEiIGZpbGw9IiMzMTY4Y2UiLz4KPHBhdGggZD0iTTM1MSA2MnY1M20tNS0zN3YzMm0xMC00NXY1MW01LTMzdjMzIiBzdHJva2U9IiM5ZmQyZmYiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNNDAzIDEyN0MzOTQgNjcgNDA4IDUyIDQxMSAxNXExMy0xMCAyNC05Yy05IDUzIDE1IDU5IDcgMTIxIiBmaWxsPSJ1cmwoI2JsdWUpIi8+CjxwYXRoIGQ9Ik00MTEgMTVjMCAyMCAyMiA1OSAxNCAxMDVtOC0xMTFjLTUgNTQtMzAgNjQtMjcgMTAyIiBzdHJva2U9IiNjMGU4ZmYiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNNDEwIDExNFY4MmgyMHYzMm0tMTk2IDBWOTRoMzl2MzAiIGZpbGw9InVybCgjZ2xhc3MpIi8+CjxnIGZpbGw9IiMyODViZTUiPjx1c2UgaHJlZj0iI3BpbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMwIDc4KSByb3RhdGUoLTEyKSBzY2FsZSgxLjE2KSIvPjwvZz4KPGcgZmlsbD0iI2ZmNzkzYyI+PHVzZSBocmVmPSIjcGluIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NDYgNjcpIHJvdGF0ZSgxMCkgc2NhbGUoMS4wOCkiLz48L2c+CjxnPjx1c2UgaHJlZj0iI3RyZWUiIHg9Ijg1IiB5PSIxNDUiLz48dXNlIGhyZWY9IiN0cmVlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDEgMTQxKSBzY2FsZSgxLjMpIi8+PHVzZSBocmVmPSIjdHJlZSIgeD0iMTI4IiB5PSIxNDUiLz48dXNlIGhyZWY9IiN0cmVlIiB4PSI1ODMiIHk9IjE0NSIvPjx1c2UgaHJlZj0iI3RyZWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwMCAxNDMpIHNjYWxlKDEuNDUpIi8+PHVzZSBocmVmPSIjdHJlZSIgeD0iNjIyIiB5PSIxNDYiLz48L2c+CjxwYXRoIGQ9Ik0xMDAgMTQ1SDU4N2wxNSA3SDczWiIgZmlsbD0iI2QxZTJmZiIvPgo8cGF0aCBkPSJNMzkgMTUyaDYwOG0tNTQyIDZoNjBtMTUgNmg3OW0yNTgtNWg3N20tMjAyIDZoOTdtLTE2NS03aDIyIiBzdHJva2U9IiM4NmI2ZjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NyAxMTUpIj4KIDxwYXRoIGQ9Ik0wIDMwaDQyMm0tMzk5LTRoMzY1IiBzdHJva2U9IiMyNDRiOWMiIHN0cm9rZS13aWR0aD0iMyIvPgogPHBhdGggZD0iTTM4IDBoMzQwcTE3IDAgMzIgMjEgMyA3LTEyIDdIMTVRMiAyNiAxNCAxNEwyNCA0UTI4IDAgMzggMFoiIGZpbGw9InVybCgjY2FyKSIgc3Ryb2tlPSIjMjk0ZDlhIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogPHBhdGggZD0iTTIzIDVoMTRsLTcgMTFIMTNtMzczLTEyaC0xNGwxMiAxM2gyMSIgZmlsbD0iIzFiM2U4NSIvPgogPHBhdGggZD0iTTE0IDIyaDE3bTM1MiAwaDI2IiBzdHJva2U9IiNmYTdkMzMiIHN0cm9rZS13aWR0aD0iNCIvPgogPHBhdGggZD0iTTU1LTNoMjltMTEwIDBoMzhtNjkgMGgzNCIgc3Ryb2tlPSIjNDc2N2I0IiBzdHJva2Utd2lkdGg9IjMiLz4KPC9nPgo8cGF0aCBkPSJNMzYgMTE5aDI1bS00NSA2aDEybTU5MSA0aDI0bS02IDEwaDIzIiBzdHJva2U9IiM4NGI4ZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=">
+ </section>
+ <main>
+  <aside>
+   <div class="row"><h2><i data-icon="sliders"></i>出发设置</h2><button id="reset"><i data-icon="reset"></i>重置</button></div>
+   <div id="people"></div>
+   <div class="row departure"><label for="depart"><i data-icon="clock"></i>同时出发</label><input type="time" id="depart" required value="18:00"></div>
+   <button id="best" class="primary"><i data-icon="route"></i>查看首选路线</button>
+   <p class="note">更改设置后自动更新推荐</p>
+  </aside>
+  <section id="results">
+   <div class="row heading"><h2>离线推荐 <small id="count"></small></h2>
+    <label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="排序方式"><option>综合推荐</option><option>时间差最小</option><option>更快碰面</option></select><i data-icon="down"></i></label>
+   </div>
+   <div id="filters"></div>
+   <p id="warning" hidden></p>
+   <div id="cards" aria-live="polite"></div>
+   <button id="more"></button>
+   <p class="note">行程为离线估算，未计入实时路况和临时运营调整。</p>
+  </section>
+ </main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-inner">
+ <div class="row"><h2 id="modal-title"></h2><button class="close" aria-label="关闭" autofocus><i data-icon="x"></i></button></div>
+ <div id="content"></div>
+</div></dialog>
+<div role="status" id="toast" hidden></div>
+<script>// Generated by build-data.cjs. Station coordinates and interstation estimates.
+const METRO={"stations":{"莘庄":[121.385373,31.111152,"xinzhuang"],"外环路":[121.39302,31.120899,"waihuanlu"],"莲花路":[121.40291,31.1309,"lianhualu"],"锦江乐园":[121.414107,31.142217,"jinjiangleyuan"],"上海南站":[121.430041,31.154579,"shanghainanzhan"],"漕宝路":[121.433143,31.168344,"caobaolu"],"上海体育馆":[121.437423,31.182813,"shanghaitiyuguan"],"徐家汇":[121.436603,31.195514,"xujiahui"],"衡山路":[121.446424,31.204528,"hengshanlu"],"常熟路":[121.449141,31.213524,"changshulu"],"陕西南路":[121.458741,31.215148,"shaanxinanlu"],"一大会址·黄陂南路":[121.472904,31.223898,"yidahuizhihuangpinanlu"],"人民广场":[121.475108,31.232687,"renminguangchang"],"新闸路":[121.468151,31.238373,"xinzhalu"],"汉中路":[121.458699,31.241883,"hanzhonglu"],"上海火车站":[121.457939,31.249632,"shanghaihuochezhan"],"中山北路":[121.459204,31.258891,"zhongshanbeilu"],"延长路":[121.455329,31.271675,"yanchanglu"],"上海马戏城":[121.452023,31.279895,"shanghaimaxicheng"],"汶水路":[121.450251,31.292556,"wenshuilu"],"彭浦新村":[121.448642,31.306604,"pengpuxincun"],"共康路":[121.447063,31.318936,"gongkanglu"],"通河新村":[121.441546,31.33113,"tonghexincun"],"呼兰路":[121.437711,31.339703,"hulanlu"],"共富新村":[121.434063,31.355082,"gongfuxincun"],"宝安公路":[121.430914,31.369555,"baoangonglu"],"友谊西路":[121.427953,31.381296,"youyixilu"],"富锦路":[121.424661,31.39226,"fujinlu"],"浦东1号2号航站楼":[121.805591,31.150958,"pudong1hao2haohangzhanlou"],"海天三路":[121.796878,31.168459,"haitiansanlu"],"远东大道":[121.755301,31.199385,"yuandongdadao"],"凌空路":[121.724095,31.192861,"lingkonglu"],"川沙":[121.69821,31.186741,"chuansha"],"华夏东路":[121.680972,31.196575,"huaxiadonglu"],"创新中路":[121.673713,31.213871,"chuangxinzhonglu"],"唐镇":[121.656269,31.214107,"tangzhen"],"广兰路":[121.621072,31.21105,"guanglanlu"],"金科路":[121.601989,31.204213,"jinkelu"],"张江高科":[121.58749,31.201872,"zhangjianggaoke"],"龙阳路":[121.557634,31.203575,"longyanglu"],"世纪公园":[121.550909,31.209421,"shijigongyuan"],"上海科技馆":[121.544439,31.21882,"shanghaikejiguan"],"世纪大道":[121.527213,31.228682,"shijidadao"],"浦东南路(原东昌路)":[121.515556,31.23327,"pudongnanlu(yuandongchanglu)"],"陆家嘴":[121.502129,31.238259,"lujiazui"],"南京东路":[121.484628,31.238101,"nanjingdonglu"],"南京西路":[121.459971,31.229853,"nanjingxilu"],"静安寺":[121.446533,31.223231,"jingansi"],"江苏路":[121.430635,31.220408,"jiangsulu"],"中山公园":[121.415773,31.217948,"zhongshangongyuan"],"娄山关路":[121.404058,31.211158,"loushanguanlu"],"威宁路":[121.387285,31.21487,"weininglu"],"北新泾":[121.373998,31.216395,"beixinjing"],"淞虹路":[121.359536,31.218225,"songhonglu"],"虹桥2号航站楼":[121.324443,31.194055,"hongqiao2haohangzhanlou"],"虹桥火车站":[121.31895,31.194022,"hongqiaohuochezhan"],"国家会展中心(2号线)":[121.299204,31.188367,"guojiahuizhanzhongxin(2haoxian)"],"蟠祥路·国家会计学院":[121.286143,31.181388,"panxiangluguojiakuaijixueyuan"],"江杨北路":[121.439819,31.407858,"jiangyangbeilu"],"铁力路":[121.461139,31.40812,"tielilu"],"友谊路":[121.475924,31.404016,"youyilu"],"宝杨路":[121.479574,31.395315,"baoyanglu"],"水产路":[121.488247,31.381302,"shuichanlu"],"淞滨路":[121.492818,31.370928,"songbinlu"],"张华浜":[121.498671,31.358016,"zhanghuabang"],"淞发路":[121.50039,31.345135,"songfalu"],"长江南路":[121.491482,31.332062,"changjiangnanlu"],"殷高西路":[121.484856,31.320005,"yingaoxilu"],"江湾镇":[121.485064,31.305566,"jiangwanzhen"],"大柏树":[121.483216,31.289433,"dabaishu"],"赤峰路":[121.482429,31.281247,"chifenglu"],"虹口足球场":[121.479154,31.271392,"hongkouzuqiuchang"],"东宝兴路":[121.480202,31.259886,"dongbaoxinglu"],"宝山路":[121.476298,31.251523,"baoshanlu"],"中潭路":[121.441001,31.254568,"zhongtanlu"],"镇坪路":[121.429779,31.246369,"zhenpinglu"],"曹杨路":[121.417701,31.239302,"caoyanglu"],"金沙江路":[121.413201,31.232147,"jinshajianglu"],"延安西路":[121.417062,31.209616,"yananxilu"],"虹桥路":[121.420814,31.197524,"hongqiaolu"],"宜山路":[121.427194,31.186717,"yishanlu"],"漕溪路":[121.43841,31.176746,"caoxilu"],"龙漕路":[121.444383,31.169458,"longcaolu"],"石龙路":[121.443205,31.157949,"shilonglu"],"海伦路":[121.488697,31.259303,"hailunlu"],"临平路":[121.500696,31.260874,"linpinglu"],"大连路":[121.513088,31.257938,"dalianlu"],"杨树浦路":[121.51721,31.251935,"yangshupulu"],"浦东大道":[121.519302,31.240308,"pudongdadao"],"向城路":[121.53208,31.222285,"xiangchenglu"],"蓝村路":[121.527627,31.211672,"lancunlu"],"塘桥":[121.51869,31.209762,"tangqiao"],"南浦大桥":[121.499725,31.208504,"nanpudaqiao"],"西藏南路":[121.489555,31.201967,"xizangnanlu"],"鲁班路":[121.475148,31.199221,"lubanlu"],"大木桥路":[121.463278,31.194057,"damuqiaolu"],"东安路":[121.454897,31.190819,"donganlu"],"上海体育场":[121.443529,31.185605,"shanghaitiyuchang"],"春申路":[121.385818,31.09825,"chunshenlu"],"银都路":[121.390264,31.089345,"yindulu"],"颛桥":[121.401868,31.067013,"zhuanqiao"],"北桥":[121.410054,31.045112,"beiqiao"],"剑川路":[121.416582,31.026483,"jianchuanlu"],"东川路":[121.419901,31.018197,"dongchuanlu"],"金平路":[121.410186,31.011282,"jinpinglu"],"华宁路":[121.395255,31.007467,"huaninglu"],"文井路":[121.380775,31.003597,"wenjinglu"],"闵行开发区":[121.369712,31.000627,"minhangkaifaqu"],"江川路":[121.423474,31.005428,"jiangchuanlu"],"西渡":[121.432441,30.98935,"xidu"],"萧塘":[121.441857,30.965888,"xiaotang"],"奉浦大道":[121.448984,30.942055,"fengpudadao"],"环城东路":[121.463204,30.931168,"huanchengdonglu"],"望园路":[121.48358,30.93194,"wangyuanlu"],"金海湖":[121.492506,30.928805,"jinhaihu"],"奉贤新城":[121.49629,30.913916,"fengxianxincheng"],"东方体育中心":[121.480304,31.153366,"dongfangtiyuzhongxin"],"灵岩南路":[121.495295,31.148665,"lingyannanlu"],"上南路":[121.506447,31.14882,"shangnanlu"],"华夏西路":[121.514539,31.149878,"huaxiaxilu"],"高青路":[121.515787,31.159907,"gaoqinglu"],"东明路":[121.510868,31.172646,"dongminglu"],"高科西路":[121.509845,31.185761,"gaokexilu"],"临沂新村":[121.516695,31.193202,"linyixincun"],"上海儿童医学中心":[121.523482,31.203277,"shanghaiertongyixuezhongxin"],"浦电路":[121.529351,31.220154,"pudianlu"],"源深体育中心":[121.534642,31.233004,"yuanshentiyuzhongxin"],"民生路":[121.543527,31.235851,"minshenglu"],"北洋泾路":[121.552314,31.239145,"beiyangjinglu"],"德平路":[121.564237,31.2454,"depinglu"],"云山路":[121.571153,31.250969,"yunshanlu"],"金桥路":[121.581817,31.257084,"jinqiaolu"],"博兴路":[121.586689,31.26352,"boxinglu"],"五莲路":[121.587866,31.272025,"wulianlu"],"巨峰路":[121.588365,31.280684,"jufenglu"],"东靖路":[121.588736,31.290684,"dongjinglu"],"五洲大道":[121.589212,31.302569,"wuzhoudadao"],"洲海路":[121.589396,31.312229,"zhouhailu"],"外高桥保税区南":[121.601963,31.321578,"waigaoqiaobaoshuiqunan"],"航津路":[121.593974,31.335371,"hangjinlu"],"外高桥保税区北":[121.586926,31.347802,"waigaoqiaobaoshuiqubei"],"港城路":[121.575017,31.353223,"gangchenglu"],"花木路":[121.562754,31.211212,"huamulu"],"芳华路":[121.550115,31.19311,"fanghualu"],"锦绣路":[121.540041,31.187592,"jinxiulu"],"杨高南路":[121.524539,31.187613,"yanggaonanlu"],"云台路":[121.500439,31.182212,"yuntailu"],"耀华路":[121.494605,31.178513,"yaohualu"],"长清路":[121.487775,31.174452,"changqinglu"],"后滩":[121.473756,31.171918,"houtan"],"龙华中路":[121.457064,31.184379,"longhuazhonglu"],"肇嘉浜路":[121.450212,31.199436,"zhaojiabanglu"],"昌平路":[121.442617,31.233749,"changpinglu"],"长寿路":[121.438272,31.24086,"changshoulu"],"岚皋路":[121.421939,31.256198,"langaolu"],"新村路":[121.422668,31.263855,"xincunlu"],"大华三路":[121.422949,31.274047,"dahuasanlu"],"行知路":[121.42177,31.284496,"xingzhilu"],"大场镇":[121.416157,31.293259,"dachangzhen"],"场中路":[121.413458,31.303682,"changzhonglu"],"上大路":[121.408686,31.314969,"shangdalu"],"南陈路":[121.398419,31.32174,"nanchenlu"],"上海大学":[121.388884,31.320586,"shanghaidaxue"],"祁华路":[121.373529,31.322388,"qihualu"],"顾村公园":[121.373009,31.344594,"gucungongyuan"],"刘行":[121.362376,31.357586,"liuhang"],"潘广路":[121.355845,31.364182,"panguanglu"],"罗南新村":[121.35747,31.388831,"luonanxincun"],"美兰湖":[121.349894,31.401889,"meilanhu"],"沈杜公路":[121.512272,31.061427,"shendugonglu"],"联航路":[121.510594,31.073567,"lianhanglu"],"江月路":[121.508603,31.084253,"jiangyuelu"],"浦江镇":[121.506272,31.09659,"pujiangzhen"],"芦恒路":[121.49826,31.11907,"luhenglu"],"凌兆新村":[121.489663,31.141301,"lingzhaoxincun"],"杨思":[121.493443,31.161054,"yangsi"],"成山路":[121.49622,31.170735,"chengshanlu"],"中华艺术宫":[121.493626,31.185242,"zhonghuayishugong"],"陆家浜路":[121.486115,31.211789,"lujiabanglu"],"老西门":[121.483793,31.219014,"laoximen"],"大世界":[121.479182,31.227392,"dashijie"],"曲阜路":[121.471543,31.242307,"qufulu"],"中兴路":[121.469026,31.253228,"zhongxinglu"],"西藏北路":[121.468818,31.263453,"xizangbeilu"],"曲阳路":[121.491138,31.276524,"quyanglu"],"四平路":[121.501488,31.27488,"sipinglu"],"鞍山新村":[121.509685,31.273242,"anshanxincun"],"江浦路":[121.518379,31.274946,"jiangpulu"],"黄兴路":[121.528401,31.278814,"huangxinglu"],"延吉中路":[121.534941,31.288543,"yanjizhonglu"],"黄兴公园":[121.533383,31.295389,"huangxinggongyuan"],"翔殷路":[121.531974,31.305002,"xiangyinlu"],"嫩江路":[121.531954,31.314804,"nenjianglu"],"市光路":[121.531933,31.322724,"shiguanglu"],"曹路":[121.683153,31.271297,"caolu"],"民雷路":[121.668125,31.268335,"minleilu"],"顾唐路":[121.656465,31.266074,"gutanglu"],"金海路":[121.638629,31.263141,"jinhailu"],"金吉路":[121.628741,31.264304,"jinjilu"],"金桥":[121.611336,31.26085,"jinqiao"],"台儿庄路":[121.597458,31.252825,"taierzhuanglu"],"蓝天路":[121.577995,31.241028,"lantianlu"],"芳甸路":[121.558431,31.231845,"fangdianlu"],"杨高中路":[121.548664,31.22751,"yanggaozhonglu"],"商城路":[121.516275,31.230258,"shangchenglu"],"小南门":[121.498398,31.216866,"xiaonanmen"],"马当路":[121.477256,31.20952,"madanglu"],"打浦桥":[121.468681,31.206309,"dapuqiao"],"嘉善路":[121.460704,31.20282,"jiashanlu"],"桂林路":[121.418064,31.174791,"guilinlu"],"漕河泾开发区":[121.397769,31.170644,"caohejingkaifaqu"],"合川路":[121.384772,31.166542,"hechuanlu"],"星中路":[121.368903,31.158109,"xingzhonglu"],"七宝":[121.349221,31.155287,"qibao"],"中春路":[121.334596,31.149766,"zhongchunlu"],"九亭":[121.319423,31.137252,"jiuting"],"泗泾":[121.260247,31.118272,"sijing"],"佘山":[121.229686,31.104097,"sheshan"],"洞泾":[121.230473,31.084492,"dongjing"],"松江大学城":[121.232577,31.053984,"songjiangdaxuecheng"],"松江新城":[121.230739,31.030295,"songjiangxincheng"],"松江体育中心":[121.230546,31.016006,"songjiangtiyuzhongxin"],"醉白池":[121.229361,31.001125,"zuibaichi"],"上海松江站":[121.230884,30.984818,"shanghaisongjiangzhan"],"基隆路":[121.590411,31.351311,"jilonglu"],"高桥":[121.562971,31.352622,"gaoqiao"],"高桥西":[121.54928,31.351489,"gaoqiaoxi"],"双江路":[121.539425,31.353601,"shuangjianglu"],"国帆路":[121.513168,31.339548,"guofanlu"],"新江湾城":[121.506951,31.328496,"xinjiangwancheng"],"殷高东路":[121.506797,31.321768,"yingaodonglu"],"三门路":[121.50834,31.313214,"sanmenlu"],"江湾体育场":[121.513314,31.304293,"jiangwantiyuchang"],"五角场":[121.514632,31.298043,"wujiaochang"],"国权路":[121.510024,31.289276,"guoquanlu"],"同济大学":[121.506357,31.282086,"tongjidaxue"],"邮电新村":[121.494247,31.268431,"youdianxincun"],"四川北路":[121.484208,31.252035,"sichuanbeilu"],"天潼路":[121.482321,31.243815,"tiantonglu"],"豫园":[121.487426,31.228005,"yuyuan"],"一大会址·新天地":[121.475182,31.216367,"yidahuizhixintiandi"],"上海图书馆":[121.444363,31.20796,"shanghaitushuguan"],"交通大学":[121.435253,31.202213,"jiaotongdaxue"],"宋园路":[121.41208,31.19654,"songyuanlu"],"伊犁路":[121.403899,31.19888,"yililu"],"水城路":[121.392259,31.199482,"shuichenglu"],"龙溪路":[121.380034,31.1944,"longxilu"],"龙柏新村":[121.37048,31.176882,"longbaixincun"],"紫藤路":[121.364831,31.169674,"zitenglu"],"航中路":[121.355336,31.165417,"hangzhonglu"],"上海动物园":[121.368137,31.190246,"shanghaidongwuyuan"],"虹桥1号航站楼":[121.347371,31.191363,"hongqiao1haohangzhanlou"],"嘉定北":[121.23735,31.391549,"jiadingbei"],"嘉定西":[121.227855,31.377107,"jiadingxi"],"白银路":[121.24535,31.345359,"baiyinlu"],"嘉定新城":[121.254294,31.330062,"jiadingxincheng"],"马陆":[121.276906,31.319675,"malu"],"陈翔公路":[121.306787,31.306484,"chenxianggonglu"],"南翔":[121.323141,31.296952,"nanxiang"],"桃浦新村":[121.349623,31.281603,"taopuxincun"],"武威路":[121.364678,31.276646,"wuweilu"],"祁连山路":[121.376035,31.27165,"qilianshanlu"],"李子园":[121.389969,31.26902,"liziyuan"],"上海西站":[121.401407,31.262976,"shanghaixizhan"],"真如":[121.407219,31.250767,"zhenru"],"枫桥路":[121.411402,31.24185,"fengqiaolu"],"隆德路":[121.423576,31.230509,"longdelu"],"上海游泳馆":[121.441424,31.179123,"shanghaiyouyongguan"],"龙华":[121.452958,31.172672,"longhua"],"云锦路":[121.458519,31.166488,"yunjinlu"],"龙耀路":[121.459702,31.15972,"longyaolu"],"三林":[121.511796,31.143224,"sanlin"],"三林东":[121.522999,31.146459,"sanlindong"],"浦三路":[121.539005,31.150861,"pusanlu"],"康恒路":[121.553699,31.154229,"kanghenglu"],"御桥":[121.570914,31.158131,"yuqiao"],"罗山路":[121.593152,31.153259,"luoshanlu"],"秀沿路":[121.59839,31.138128,"xiuyanlu"],"康新公路":[121.617199,31.130441,"kangxingonglu"],"迪士尼":[121.667959,31.141263,"dishini"],"上海赛车场":[121.226098,31.331898,"shanghaisaichechang"],"昌吉东路":[121.200384,31.29362,"changjidonglu"],"上海汽车城":[121.180742,31.285403,"shanghaiqichecheng"],"安亭":[121.161985,31.28849,"anting"],"兆丰路":[121.150315,31.289048,"zhaofenglu"],"光明路":[121.117186,31.29621,"guangminglu"],"花桥":[121.104602,31.299439,"huaqiao"],"七莘路":[121.362461,31.131634,"qixinlu"],"虹莘路":[121.380349,31.137452,"hongxinlu"],"顾戴路":[121.39185,31.140888,"gudailu"],"东兰路":[121.391919,31.155826,"donglanlu"],"虹梅路":[121.39725,31.16035,"hongmeilu"],"虹漕路":[121.410553,31.164033,"hongcaolu"],"桂林公园":[121.419647,31.166985,"guilingongyuan"],"国际客运中心":[121.498158,31.25016,"guojikeyunzhongxin"],"提篮桥":[121.506801,31.253518,"tilanqiao"],"江浦公园":[121.523697,31.26457,"jiangpugongyuan"],"宁国路":[121.532352,31.268574,"ningguolu"],"隆昌路":[121.544692,31.275213,"longchanglu"],"爱国路":[121.552655,31.279788,"aiguolu"],"复兴岛":[121.561315,31.280779,"fuxingdao"],"东陆路":[121.579124,31.282533,"donglulu"],"杨高北路":[121.60296,31.280092,"yanggaobeilu"],"金京路":[121.615477,31.279823,"jinjinglu"],"申江路":[121.626863,31.280231,"shenjianglu"],"金运路":[121.319308,31.240986,"jinyunlu"],"金沙江西路":[121.335156,31.241152,"jinshajiangxilu"],"丰庄":[121.355141,31.242553,"fengzhuang"],"祁连山南路":[121.367275,31.237625,"qilianshannanlu"],"真北路":[121.381948,31.232235,"zhenbeilu"],"大渡河路":[121.394431,31.231752,"daduhelu"],"武宁路":[121.430504,31.234346,"wuninglu"],"江宁路":[121.44483,31.244282,"jiangninglu"],"自然博物馆":[121.462366,31.236451,"ziranbowuguan"],"淮海中路":[121.464363,31.220056,"huaihaizhonglu"],"世博会博物馆":[121.481592,31.197572,"shibohuibowuguan"],"世博大道":[121.484313,31.182789,"shibodadao"],"华鹏路":[121.526567,31.176276,"huapenglu"],"下南路":[121.540189,31.179295,"xiananlu"],"北蔡":[121.552017,31.180131,"beicai"],"陈春路":[121.558194,31.175095,"chenchunlu"],"莲溪路":[121.566414,31.16911,"lianxilu"],"华夏中路":[121.583109,31.175759,"huaxiazhonglu"],"中科路":[121.602465,31.178862,"zhongkelu"],"学林路":[121.614363,31.183476,"xuelinlu"],"张江路":[121.629182,31.18913,"zhangjianglu"],"封浜":[121.297006,31.267488,"fengbang"],"乐秀路":[121.314103,31.265363,"lexiulu"],"临洮路":[121.33086,31.263059,"lintaolu"],"嘉怡路":[121.345697,31.259195,"jiayilu"],"定边路":[121.362396,31.256392,"dingbianlu"],"真新新村":[121.371949,31.255566,"zhenxinxincun"],"真光路":[121.384162,31.253278,"zhenguanglu"],"铜川路":[121.397036,31.250733,"tongchuanlu"],"中宁路":[121.414541,31.245059,"zhongninglu"],"武定路":[121.436157,31.227303,"wudinglu"],"浦东南路":[121.512412,31.238532,"pudongnanlu"],"源深路":[121.531016,31.241318,"yuanshenlu"],"昌邑路":[121.540104,31.24394,"changyilu"],"歇浦路":[121.551506,31.250728,"xiepulu"],"黄杨路":[121.591014,31.233998,"huangyanglu"],"云顺路":[121.600336,31.237064,"yunshunlu"],"浦东足球场":[121.61543,31.241645,"pudongzuqiuchang"],"金粤路":[121.629016,31.242092,"jinyuelu"],"桂桥路":[121.635087,31.249419,"guiqiaolu"],"锦秋路":[121.381765,31.320184,"jinqiulu"],"丰翔路":[121.380872,31.308218,"fengxianglu"],"南大路":[121.380346,31.299263,"nandalu"],"祁安路":[121.384813,31.291558,"qianlu"],"古浪路":[121.392217,31.284509,"gulanglu"],"武威东路":[121.392094,31.275647,"wuweidonglu"],"梅岭北路":[121.396997,31.243301,"meilingbeilu"],"长风公园":[121.39632,31.225254,"changfenggongyuan"],"红宝石路":[121.398372,31.198863,"hongbaoshilu"],"姚虹路":[121.406405,31.19155,"yaohonglu"],"吴中路":[121.413905,31.184345,"wuzhonglu"],"华东理工大学":[121.42899,31.144257,"huadongligongdaxue"],"罗秀路":[121.435806,31.131552,"luoxiulu"],"朱梅路":[121.437804,31.124364,"zhumeilu"],"景洪路":[121.44431,31.109817,"jinghonglu"],"虹梅南路":[121.433059,31.103839,"hongmeinanlu"],"景西路":[121.41876,31.099727,"jingxilu"],"曙建路":[121.417897,31.090625,"shujianlu"],"双柏路":[121.42175,31.083214,"shuangbailu"],"元江路":[121.431901,31.062815,"yuanjianglu"],"永德路":[121.443203,31.039147,"yongdelu"],"紫竹高新区":[121.451221,31.02319,"zizhugaoxinqu"],"周浦东":[121.606895,31.110038,"zhoupudong"],"鹤沙航城":[121.611239,31.077797,"heshahangcheng"],"航头东":[121.617494,31.054919,"hangtoudong"],"新场":[121.64898,31.045561,"xinchang"],"野生动物园":[121.699218,31.050325,"yeshengdongwuyuan"],"惠南":[121.761677,31.053828,"huinan"],"惠南东":[121.7938,31.026448,"huinandong"],"书院":[121.85052,30.959264,"shuyuan"],"临港大道":[121.910851,30.923519,"lingangdadao"],"滴水湖":[121.929583,30.907245,"dishuihu"],"国家会展中心(17号线)":[121.29304,31.191678,"guojiahuizhanzhongxin(17haoxian)"],"蟠龙路":[121.278645,31.186328,"panlonglu"],"徐盈路":[121.253976,31.178101,"xuyinglu"],"徐泾北城":[121.241668,31.175518,"xujingbeicheng"],"嘉松中路":[121.223916,31.164099,"jiasongzhonglu"],"赵巷":[121.192279,31.161247,"zhaoxiang"],"汇金路":[121.151665,31.161221,"huijinlu"],"青浦新城":[121.12567,31.158925,"qingpuxincheng"],"漕盈路":[121.096889,31.160467,"caoyinglu"],"淀山湖大道":[121.082134,31.13446,"dianshanhudadao"],"朱家角":[121.048989,31.100594,"zhujiajiao"],"东方绿舟":[121.019534,31.098544,"dongfanglvzhou"],"西岑":[120.964163,31.070526,"xicen"],"康文路":[121.419328,31.335319,"kangwenlu"],"爱辉路":[121.449331,31.344152,"aihuilu"],"长江西路":[121.475263,31.345771,"changjiangxilu"],"通南路":[121.479637,31.337677,"tongnanlu"],"殷高路":[121.49556,31.321705,"yingaolu"],"上海财经大学":[121.496332,31.307672,"shanghaicaijingdaxue"],"复旦大学":[121.499529,31.296349,"fudandaxue"],"抚顺路":[121.515793,31.283664,"fushunlu"],"平凉路":[121.526701,31.259038,"pinglianglu"],"丹阳路":[121.53116,31.253815,"danyanglu"],"迎春路":[121.550998,31.221002,"yingchunlu"],"芳芯路":[121.559226,31.191158,"fangxinlu"],"北中路":[121.561355,31.182762,"beizhonglu"],"康桥":[121.567306,31.134239,"kangqiao"],"周浦":[121.567613,31.114129,"zhoupu"],"繁荣路":[121.570547,31.102554,"fanronglu"],"沈梅路":[121.580589,31.091115,"shenmeilu"],"鹤涛路":[121.58596,31.07186,"hetaolu"],"下沙":[121.588988,31.054396,"xiasha"],"航头":[121.596083,31.037305,"hangtou"],"三鲁公路":[121.527389,31.056108,"sanlugonglu"],"闵瑞路":[121.530323,31.047956,"minruilu"],"浦航路":[121.530591,31.040993,"puhanglu"],"东城一路":[121.532093,31.03039,"dongchengyilu"],"汇臻路":[121.524558,31.025245,"huizhenlu"]},"routes":[["1号线",["莘庄","外环路","莲花路","锦江乐园","上海南站","漕宝路","上海体育馆","徐家汇","衡山路","常熟路","陕西南路","一大会址·黄陂南路","人民广场","新闸路","汉中路","上海火车站","中山北路","延长路","上海马戏城","汶水路","彭浦新村","共康路","通河新村","呼兰路","共富新村","宝安公路","友谊西路","富锦路"],[2,2,3,3,3,3,2,2,2,2,2,3,2,2,2.5,2,2.5,2,2.5,3,2.5,2.5,2,3,3,2,2]],["2号线",["浦东1号2号航站楼","海天三路","远东大道","凌空路","川沙","华夏东路","创新中路","唐镇","广兰路","金科路","张江高科","龙阳路","世纪公园","上海科技馆","世纪大道","浦东南路(原东昌路)","陆家嘴","南京东路","人民广场","南京西路","静安寺","江苏路","中山公园","娄山关路","威宁路","北新泾","淞虹路","虹桥2号航站楼","虹桥火车站","国家会展中心(2号线)","蟠祥路·国家会计学院"],[3,7,5,3,4,3,3.5,4,3,2,4,2,3,3,3,2,3,2.5,2.5,3,3,2.5,3,3,2,2,7,2,3,3]],["3号线",["江杨北路","铁力路","友谊路","宝杨路","水产路","淞滨路","张华浜","淞发路","长江南路","殷高西路","江湾镇","大柏树","赤峰路","虹口足球场","东宝兴路","宝山路","上海火车站","中潭路","镇坪路","曹杨路","金沙江路","中山公园","延安西路","虹桥路","宜山路","漕溪路","龙漕路","石龙路","上海南站"],[3,3,2,3,2,2.5,2.5,3,3,2.5,3,2,2.5,2.5,2,3.5,3,2.5,3,2,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2]],["4号线",["宜山路","虹桥路","延安西路","中山公园","金沙江路","曹杨路","镇坪路","中潭路","上海火车站","宝山路","海伦路","临平路","大连路","杨树浦路","浦东大道","世纪大道","向城路","蓝村路","塘桥","南浦大桥","西藏南路","鲁班路","大木桥路","东安路","上海体育场","上海体育馆","宜山路"],[3,2,2.5,2.5,2,3,2.5,3,3.5,3,2,2.5,2,2,3,2,3,2.5,3.5,2,2.5,2.5,2,2,2,2]],["5号线",["莘庄","春申路","银都路","颛桥","北桥","剑川路","东川路","金平路","华宁路","文井路","闵行开发区"],[2,2,4,3,3,2,3,2.5,2.5,2]],["5号线",["莘庄","春申路","银都路","颛桥","北桥","剑川路","东川路","江川路","西渡","萧塘","奉浦大道","环城东路","望园路","金海湖","奉贤新城"],[2,2,4,3,3,2,4.5,6,3,4,3,3,2,2]],["6号线",["东方体育中心","灵岩南路","上南路","华夏西路","高青路","东明路","高科西路","临沂新村","上海儿童医学中心","蓝村路","浦电路","世纪大道","源深体育中心","民生路","北洋泾路","德平路","云山路","金桥路","博兴路","五莲路","巨峰路","东靖路","五洲大道","洲海路","外高桥保税区南","航津路","外高桥保税区北","港城路"],[2,2,2,2.5,2.5,2.5,2.5,2.5,3,2,3,2,2.5,2,2.5,2.5,2.5,2,2.5,2,2.5,2,2,3,3,2.5,2.5]],["7号线",["花木路","龙阳路","芳华路","锦绣路","杨高南路","高科西路","云台路","耀华路","长清路","后滩","龙华中路","东安路","肇嘉浜路","常熟路","静安寺","昌平路","长寿路","镇坪路","岚皋路","新村路","大华三路","行知路","大场镇","场中路","上大路","南陈路","上海大学","祁华路","顾村公园","刘行","潘广路","罗南新村","美兰湖"],[3,2,3,2,3,2,2,2,2,3,2,2,3,2,3,2,2,3,2,2,2,2,3,2,2,3,3,3,3,2,4,2]],["8号线",["沈杜公路","联航路","江月路","浦江镇","芦恒路","凌兆新村","东方体育中心","杨思","成山路","耀华路","中华艺术宫","西藏南路","陆家浜路","老西门","大世界","人民广场","曲阜路","中兴路","西藏北路","虹口足球场","曲阳路","四平路","鞍山新村","江浦路","黄兴路","延吉中路","黄兴公园","翔殷路","嫩江路","市光路"],[2,2,2,4,3,3.5,2.5,2,2,2,2.5,2.5,2,2,1.5,2.5,2,2.5,2.5,2.5,2,2,2,2,2.5,2,2,2,1.5]],["9号线",["曹路","民雷路","顾唐路","金海路","金吉路","金桥","台儿庄路","蓝天路","芳甸路","杨高中路","世纪大道","商城路","小南门","陆家浜路","马当路","打浦桥","嘉善路","肇嘉浜路","徐家汇","宜山路","桂林路","漕河泾开发区","合川路","星中路","七宝","中春路","九亭","泗泾","佘山","洞泾","松江大学城","松江新城","松江体育中心","醉白池","上海松江站"],[2,2.5,3,2,3,2.5,3,3,2,3.5,2.5,4,3,2,2,2,2,2.5,3,3,3,2.5,3,3,3,4,6.5,4.5,3,4,4,3,3,3]],["10号线",["基隆路","港城路","高桥","高桥西","双江路","国帆路","新江湾城","殷高东路","三门路","江湾体育场","五角场","国权路","同济大学","四平路","邮电新村","海伦路","四川北路","天潼路","南京东路","豫园","老西门","一大会址·新天地","陕西南路","上海图书馆","交通大学","虹桥路","宋园路","伊犁路","水城路","龙溪路","龙柏新村","紫藤路","航中路"],[2,2,2.5,2,4,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,2.5,2.5,2,2.5,2,2,2,2,3.5,2,2]],["10号线",["基隆路","港城路","高桥","高桥西","双江路","国帆路","新江湾城","殷高东路","三门路","江湾体育场","五角场","国权路","同济大学","四平路","邮电新村","海伦路","四川北路","天潼路","南京东路","豫园","老西门","一大会址·新天地","陕西南路","上海图书馆","交通大学","虹桥路","宋园路","伊犁路","水城路","龙溪路","上海动物园","虹桥1号航站楼","虹桥2号航站楼","虹桥火车站"],[2,2,2.5,2,4,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,2.5,2.5,2,2.5,2,2,2,2,2,3,3,1]],["11号线",["嘉定北","嘉定西","白银路","嘉定新城","马陆","陈翔公路","南翔","桃浦新村","武威路","祁连山路","李子园","上海西站","真如","枫桥路","曹杨路","隆德路","江苏路","交通大学","徐家汇","上海游泳馆","龙华","云锦路","龙耀路","东方体育中心","三林","三林东","浦三路","康恒路","御桥","罗山路","秀沿路","康新公路","迪士尼"],[2,4,3,3,4,3,4,3,2,2,3,2,2,2,2,3,4,2,3,3,2,2,3,5,2,2,2,3,3,3,3,4]],["11号线",["迪士尼","康新公路","秀沿路","罗山路","御桥","康恒路","浦三路","三林东","三林","东方体育中心","龙耀路","云锦路","龙华","上海游泳馆","徐家汇","交通大学","江苏路","隆德路","曹杨路","枫桥路","真如","上海西站","李子园","祁连山路","武威路","桃浦新村","南翔","陈翔公路","马陆","嘉定新城","上海赛车场","昌吉东路","上海汽车城","安亭","兆丰路","光明路","花桥"],[4,3,3,3,3,2,2,2,5,3,2,2,3,3,2,4,3,2,2,2,2,3,2,2,3,4,3,4,3,4,5,3,3,2,4,2]],["12号线",["七莘路","虹莘路","顾戴路","东兰路","虹梅路","虹漕路","桂林公园","漕宝路","龙漕路","龙华","龙华中路","大木桥路","嘉善路","陕西南路","南京西路","汉中路","曲阜路","天潼路","国际客运中心","提篮桥","大连路","江浦公园","宁国路","隆昌路","爱国路","复兴岛","东陆路","巨峰路","杨高北路","金京路","申江路","金海路"],[2,2.5,2.5,2.5,2.5,2,2,2.5,2.5,3,2.5,2.5,2.5,2.5,3,3,2,3.5,2,2,2,2,3,2,2,3,2,3,2,2,4]],["13号线",["金运路","金沙江西路","丰庄","祁连山南路","真北路","大渡河路","金沙江路","隆德路","武宁路","长寿路","江宁路","汉中路","自然博物馆","南京西路","淮海中路","一大会址·新天地","马当路","世博会博物馆","世博大道","长清路","成山路","东明路","华鹏路","下南路","北蔡","陈春路","莲溪路","华夏中路","中科路","学林路","张江路"],[2,3.5,3,2,3,3.5,2.5,3,2,2,3,1,2.5,2,3,2,2,3,3,2,2,3,2.5,2.5,2,2,3,3,2.5,2]],["14号线",["封浜","乐秀路","临洮路","嘉怡路","定边路","真新新村","真光路","铜川路","真如","中宁路","曹杨路","武宁路","武定路","静安寺","一大会址·黄陂南路","大世界","豫园","陆家嘴","浦东南路","浦东大道","源深路","昌邑路","歇浦路","云山路","蓝天路","黄杨路","云顺路","浦东足球场","金粤路","桂桥路"],[2,2.5,2,2.5,2,2,2,2,2,2,2.5,1.5,2.5,4,2,2,3,2,2,2,2,3,4,3,3,2,2,2,2]],["15号线",["顾村公园","锦秋路","丰翔路","南大路","祁安路","古浪路","武威东路","上海西站","铜川路","梅岭北路","大渡河路","长风公园","娄山关路","红宝石路","姚虹路","吴中路","桂林路","桂林公园","上海南站","华东理工大学","罗秀路","朱梅路","景洪路","虹梅南路","景西路","曙建路","双柏路","元江路","永德路","紫竹高新区"],[3,2.5,2,2,2,2,2,2.5,2,2,2,2.5,2.5,2.5,2,2,2,3,2.5,3,2,2,2,2,2,1.5,3,4,2]],["16号线",["龙阳路","华夏中路","罗山路","周浦东","鹤沙航城","航头东","新场","野生动物园","惠南","惠南东","书院","临港大道","滴水湖"],[4.5,4,6,5,3.5,5,6,7,5,9.5,6,3]],["17号线",["虹桥火车站","国家会展中心(17号线)","蟠龙路","徐盈路","徐泾北城","嘉松中路","赵巷","汇金路","青浦新城","漕盈路","淀山湖大道","朱家角","东方绿舟","西岑"],[2,3,3,3,3,3.5,5,3,3,4,6.5,3,6]],["18号线",["康文路","呼兰路","爱辉路","长江西路","通南路","长江南路","殷高路","上海财经大学","复旦大学","国权路","抚顺路","江浦路","江浦公园","平凉路","丹阳路","昌邑路","民生路","杨高中路","迎春路","龙阳路","芳芯路","北中路","莲溪路","御桥","康桥","周浦","繁荣路","沈梅路","鹤涛路","下沙","航头"],[3,2,4.5,2,3,2,2,2.5,2,2,2,2,2,2,2,2,2,2,3,2,1.5,3,2,4,3,2,2,3,3,2]],["浦江线",["沈杜公路","三鲁公路","闵瑞路","浦航路","东城一路","汇臻路"],[3,2,2,2,2.5]]]};</script><script>// Campus -> typical access station, indicative walking minutes, aliases, approximate GCJ-02 origin.
+const campuses = [
+ ['复旦大学（邯郸校区）','复旦大学',10,'复旦 fd fudan',121.504,31.297],
+ ['华东理工大学（徐汇校区）','华东理工大学',12,'华理 华东理工 ecust hdlg',121.422,31.143],
+ ['上海交通大学（闵行校区）','紫竹高新区',17,'交大 上海交大 sjtu',121.436,31.026],
+ ['上海交通大学（徐汇校区）','交通大学',6,'交大 上海交大 sjtu',121.433,31.202],
+ ['同济大学（四平路校区）','同济大学',7,'同济 tongji',121.502,31.285],
+ ['华东师范大学（普陀校区）','金沙江路',13,'华师大 中北 ecnu',121.407,31.227],
+ ['华东师范大学（闵行校区）','紫竹高新区',16,'华师大 ecnu',121.454,31.031],
+ ['上海财经大学（国定路校区）','上海财经大学',10,'上财 sufe',121.503,31.307],
+ ['上海大学（宝山校区）','上海大学',8,'上大 shu',121.396,31.316],
+ ['华东理工大学（奉贤校区）','奉贤新城',105,'华理 华东理工 ecust',121.504,30.834],
+ ['东华大学（延安路校区）','延安西路',8,'东华 dhu',121.416,31.205],
+ ['东华大学（松江校区）','松江大学城',26,'东华 dhu',121.215,31.056],
+ ['上海外国语大学（虹口校区）','赤峰路',10,'上外 sisu',121.483,31.275],
+ ['上海外国语大学（松江校区）','松江大学城',34,'上外 sisu',121.211,31.052],
+ ['上海师范大学（徐汇校区）','桂林公园',14,'上师大 shnu',121.418,31.164],
+ ['上海理工大学（军工路校区）','爱国路',20,'上理工 usst',121.553,31.29],
+ ['复旦大学（江湾校区）','国帆路',14,'复旦 fd fudan',121.507,31.338],
+ ['复旦大学（枫林校区）','肇嘉浜路',8,'复旦 fd fudan',121.452,31.197],
+ ['复旦大学（张江校区）','中科路',13,'复旦 fd fudan',121.6,31.191],
+ ['华东政法大学（长宁校区）','中山公园',13,'华政 ecupl',121.418,31.231],
+ ['上海纽约大学（前滩校区）','东方体育中心',13,'上纽大 nyu',121.484,31.15],
+ ['上海海事大学（临港校区）','滴水湖',62,'海事 smu',121.898,30.876]
+]
+// Anchor points are estimates. Each extra entrance leads to the same meeting place.
+const catalog = [
+ ['来福士广场','黄浦','商场','人民广场',3,'西藏中路 268 号','想吃完顺路逛南京路，可以约在商场一层正门。','tower'],
+ ['静安大悦城','静安','商场','曲阜路',4,'西藏北路 166 号','先在北座一楼碰面，饭后可以去屋顶看摩天轮。','wheel'],
+ ['上海新天地','黄浦','街区 美式','一大会址·新天地',6,'马当路与兴业路交叉口','石库门里有西餐、汉堡和露台餐吧，适合饭后散步。','brick','一大会址·黄陂南路',8],
+ ['云南南路美食街','黄浦','美食街','大世界',4,'云南南路与金陵东路交叉口','边走边尝上海点心和老字号，适合想多吃几家的两个人。','lane'],
+ ['南京路步行街','黄浦','街区','南京东路',4,'南京东路与河南中路交叉口','沿街有老字号和百货，往东走可以到外滩。','city'],
+ ['吴江路美食街','静安','美食街','南京西路',4,'吴江路与泰兴路交叉口','面馆、小吃和甜点集中，适合随到随吃。','lane'],
+ ['环贸 iapm 商场','徐汇','商场 美式','陕西南路',3,'淮海中路 999 号','汉堡、西餐和影院都在商圈里，适合吃饭看电影。','glass'],
+ ['上海世茂广场','黄浦','商场','人民广场',5,'南京东路 829 号','逛完沿街潮流店，再到楼上选餐厅。','glass','南京东路',12],
+ ['豫园商城','黄浦','美食街','豫园',8,'福佑路与旧校场路交叉口','可尝小笼、糕团和本帮菜，节假日记得预留排队时间。','temple'],
+ ['日月光中心','黄浦','商场','打浦桥',3,'徐家汇路 618 号','餐厅和甜品店选择多，吃完可以逛田子坊。','tower'],
+ ['田子坊','黄浦','街区','打浦桥',6,'泰康路 210 弄','在弄堂口碰面，沿路找小店、咖啡和简餐。','brick'],
+ ['丰盛里','静安','街区','南京西路',6,'茂名北路与威海路交叉口','石库门建筑间散布着餐吧和咖啡店。','brick'],
+ ['FOUND 158','黄浦','街区 美式','淮海中路',9,'巨鹿路 158 号','下沉广场周围有汉堡、披萨和餐吧，适合约晚饭。','city'],
+ ['静安嘉里中心','静安','商场','静安寺',5,'南京西路 1515 号','可以在沿街餐厅吃饭，再去静安公园散步。','glass'],
+ ['愚园路','长宁','街区','江苏路',6,'愚园路与江苏路交叉口','沿着梧桐树走，适合边聊边找咖啡馆和小餐厅。','brick'],
+ ['龙之梦购物公园','长宁','商场','中山公园',4,'长宁路 1018 号','适合下雨天约饭，吃完还能逛街看电影。','tower'],
+ ['美罗城','徐汇','商场','徐家汇',5,'肇嘉浜路 1111 号','从玻璃球外墙下碰头，去楼里找小吃和潮玩。','globe'],
+ ['武康路','徐汇','街区','交通大学',9,'淮海中路 1850 号武康大楼','从武康大楼出发，沿路慢慢逛面包房和西餐厅。','brick'],
+ ['天钥桥路美食街','徐汇','美食街','徐家汇',8,'天钥桥路与辛耕路交叉口','沿街有熟食、点心、面馆和本帮菜。','lane'],
+ ['正大广场','浦东','商场 美式','陆家嘴',6,'陆家嘴西路 168 号','西餐和连锁餐厅选择多，饭后可去江边看夜景。','tower'],
+ ['世纪汇广场','浦东','商场','世纪大道',4,'世纪大道 1192 号','可以边逛复古街景边吃上海小吃。','glass'],
+ ['前滩太古里','浦东','街区','东方体育中心',6,'东育路 500 弄','开放式街区，适合一起吃饭、逛书店。','city'],
+ ['北外滩来福士','虹口','商场','提篮桥',4,'东大名路 999 号','商场里有怀旧主题街区，步行可到北外滩。','glass'],
+ ['今潮8弄','虹口','街区','四川北路',4,'四川北路 989 弄','里弄建筑、展览和咖啡馆，白天也适合来。','brick'],
+ ['乍浦路','虹口','美食街','四川北路',9,'乍浦路与武进路交叉口','从街口往南走，找家本帮菜馆一起吃。','lane','天潼路',12],
+ ['大学路','杨浦','美食街 美式','江湾体育场',7,'大学路与锦嘉路交叉口','想吃汉堡、炸鸡或喝咖啡，可以来大学路走走。','lane'],
+ ['合生汇','杨浦','商场','五角场',5,'翔殷路 1099 号','适合逛街、聚餐，附近也有影院。','tower','江湾体育场',9],
+ ['瑞虹天地太阳宫','虹口','商场','临平路',6,'瑞虹路 181 号','楼内有多种餐厅，可在天幕下休息。','globe','邮电新村',12],
+ ['环球港','普陀','商场','金沙江路',4,'中山北路 3300 号','适合安排半天，吃饭、逛街、看展都方便。','glass'],
+ ['大宁国际商业广场','静安','街区','延长路',8,'共和新路 1878 号','广场周围有餐厅和咖啡馆，适合慢慢逛。','city'],
+ ['七宝老街','闵行','美食街','七宝',11,'青年路与七宝老街交叉口','在老街北侧碰面，沿河找汤团和特色小吃。','temple'],
+ ['百联南方购物中心','闵行','商场','莲花路',5,'沪闵路 7388 号','适合在室内找餐厅、看电影。','tower'],
+ ['龙华会','徐汇','街区','龙华',6,'龙华路 2618 号','开放式街巷与龙华寺相邻，适合散步、吃饭。','temple'],
+ ['上海爱琴海购物公园','闵行','商场','龙柏新村',5,'吴中路 1588 号','想逛大商场，吃完还能去对面找韩国料理。','glass'],
+ ['虹泉路韩国街','闵行','美食街','龙柏新村',12,'虹泉路与金汇南路交叉口','想吃烤肉、炸鸡和韩式甜品，可以优先考虑这里。','lane'],
+ ['白玉兰广场','虹口','商场','国际客运中心',4,'东长治路 588 号','适合在江边散步前约一顿晚饭。','tower'],
+ ['南翔印象城 MEGA','嘉定','商场','陈翔公路',6,'陈翔公路 2299 号','可选大餐或小吃，适合顺便逛街。','globe'],
+ ['松江大学城文汇路','松江','美食街','松江大学城',25,'文汇路与龙城路交叉口','高校附近的平价小吃和简餐集中地。','lane'],
+ ['虹桥天地','闵行','商场','虹桥火车站',10,'申长路 688 号','适合等车前碰面用餐，请为进站预留时间。','city'],
+ ['长泰广场','浦东','商场','金科路',5,'金科路 2889 弄','有开放式街区和室内商场，适合在张江约饭。','city']
+]
+const places = catalog.map(([name,district,tag,stop,walk,address,tip,art,alt,extra],id)=>({
+ id,name,district,tag,address,tip,art,entries:alt?[[stop,walk],[alt,extra]]:[[stop,walk]]
+}))</script><script>const stationLabel=name=>name.endsWith('站')?name:name+'站'
+const planner = (() => {
+ const {stations,routes} = METRO
+ const nodes = [], at = {}
+ const edge = (a,b,t,transfer=false) => {
+   a.edges.push({to:b,t,transfer})
+   b.edges.push({to:a,t,transfer})
+ }
+ // One node per pattern and station. Branch-to-branch trips must include a change.
+ for (const [line,names,weights] of routes){
+   const ring = names[0]===names.at(-1)
+   let first,previous
+   names.forEach((name,i)=>{
+     const n=ring && i===names.length-1 ? first :
+       {name,i,line,names,ring,edges:[],id:nodes.length}
+     if(n!==first){
+       nodes.push(n)
+       for(const other of at[name]||[]){
+         const penalty = other.line===line?5:
+           ['南京西路','上海火车站','虹口足球场','娄山关路','宜山路'].includes(name)?10:7
+         edge(n,other,penalty,true)
+       }
+       ;(at[name]??=[]).push(n)
+     }
+     if(!i)first=n
+     else edge(previous,n,weights[i-1])
+     previous=n
+   })
+ }
+ const origins = campuses.map(([name,station,walk,aliases,x,y])=>({name,station,walk,aliases,xy:[x,y],campus:true}))
+ for(const [station,[x,y,pinyin]] of Object.entries(stations)){
+   origins.push({name:stationLabel(station)+'附近',station,walk:6,aliases:pinyin+' '+[...new Set(at[station].map(n=>n.line))].join(' '),xy:[x,y]})
+ }
+ const cache = new Map()
+ function tree(station){
+   if(cache.has(station))return cache.get(station)
+   const cost=nodes.map(()=>Infinity), prev=[], queue=new Set(at[station])
+   for(const n of queue)cost[n.id]=0
+   while(queue.size){
+     let u
+     for(const v of queue)if(!u || cost[v.id]<cost[u.id])u=v
+     queue.delete(u)
+     for(const {to,t,transfer} of u.edges){
+       const value=cost[u.id]+t
+       if(value>=cost[to.id])continue
+       cost[to.id]=value
+       prev[to.id]={from:u,t,transfer}
+       queue.add(to)
+     }
+   }
+   const result={cost,prev}
+   if(cache.size>=16)cache.delete(cache.keys().next().value)
+   cache.set(station,result)
+   return result
+ }
+ function path(station,dest){
+   const {cost,prev}=tree(station)
+   let n=at[dest].reduce((a,b)=>cost[a.id]<=cost[b.id]?a:b)
+   if(!Number.isFinite(cost[n.id]))throw Error('未连通 '+station+' '+dest)
+   const segments=[]
+   while(prev[n.id]){
+     const {from,t,transfer}=prev[n.id]
+     if(transfer)segments.unshift({kind:'transfer',time:t,station:n.name})
+     else if(segments[0]?.kind==='ride'){
+       const part=segments[0]
+       part.stops.unshift(from.name)
+       part.time+=t
+     }else {
+       const forward=from.ring ? (from.i+1)%(from.names.length-1)===n.i : n.i>from.i
+       segments.unshift({kind:'ride',line:n.line,time:t,stops:[from.name,n.name],
+         direction:n.ring?n.name:forward?n.names.at(-1):n.names[0]})
+     }
+     n=from
+   }
+   return segments
+ }
+ function trip(person,place,departure){
+   const {origin,mode,access,minutes}=person
+   if(mode==='taxi'){
+     const [x,y]=origin.xy, [stop,walk]=place.entries[0]
+     const [u,v]=stations[stop]
+     const km=Math.hypot((x-u)*95.3,(y-v)*111.2)
+     const distance=Math.max(.5,km*1.32+(origin.campus?0:0.25)+walk*.045)
+     const peak=departure>=450 && departure<570 || departure>=1020 && departure<1140
+     const speed=peak?21:30
+     const drive=Math.round(distance/speed*60)
+     return {mode,total:5+drive+2,drive,peak,distance:distance.toFixed(1),transfers:0}
+   }
+   const trips=place.entries.map(([end,walk])=>{
+     const parts=path(origin.station,end)
+     const wait=parts.length?5:0
+     const transfers=parts.filter(p=>p.kind==='transfer').length
+     const total=Math.round(minutes+wait+walk+parts.reduce((s,p)=>s+p.time,0))
+     return {mode,total,parts,end,walk,wait,access,minutes,transfers}
+   })
+   return trips.sort((a,b)=>a.total-b.total||a.transfers-b.transfers)[0]
+ }
+ function rank(people,departure,filter='全部',sort='综合推荐'){
+   const list=places.filter(p=>filter==='全部'||p.tag.includes(filter)).map(place=>{
+     const trips=people.map(p=>trip(p,place,departure))
+     const [a,b]=trips.map(t=>t.total)
+     const gap=Math.abs(a-b), max=Math.max(a,b)
+     const score=max+gap*1.6+trips.reduce((s,t)=>s+t.transfers,0)*1.5
+     return {place,trips,gap,max,score}
+   })
+   return list.sort((a,b)=>(sort==='时间差最小'?a.gap-b.gap:sort==='更快碰面'?a.max-b.max:0)||a.score-b.score||a.gap-b.gap||a.place.id-b.place.id)
+ }
+ const approach=(o,access)=>access==='步行'?o.walk:Math.ceil(.34*o.walk)+2
+ const initial=()=>origins.slice(0,2).map(origin=>({origin,mode:'metro',access:'步行',minutes:origin.walk}))
+ const clock=value=>(value>=1440?'次日 ':'')+String(Math.floor(value/60)%24).padStart(2,'0')+':'+String(value%60).padStart(2,'0')
+ return {origins,initial,approach,rank,clock,path,at}
+})()</script>
+<script>// Original miniature city scenes. Decorative illustrations, not venue photographs.
+function postcard(p){
+ const {id,art}=p
+ const uid='v'+id
+ const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const palette=[['#88caf7','#fff6dc','#4976a1','#abcce1','#f49055'],['#a3b8ea','#ffdcbe','#66567e','#b9accd','#fd9a60'],['#81c8dc','#fff4cf','#34708a','#acdbdc','#fa7452'],['#f5aaaa','#ffebb8','#815369','#e8a890','#dd5131']][id%4]
+ const [sky,cloud,dark,glass,accent]=palette
+ const old=['brick','lane','temple'].includes(art)
+ const roof=art==='temple'
+ const wheel=art==='wheel'
+ const tower=art==='tower'||art==='globe'
+ const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">
+ <path d="M0 3l-1-40m2 23 12-19M0-18l-15-14" stroke="#52453b" stroke-width="3"/>
+ ${times(19,i=>`<circle cx="${Math.sin(i*4)*((i%5)+1)*4}" cy="${-26-(i*7%23)}" r="${7+i%6}" fill="${['#28564f','#437767','#78a554','#a5be57','#549772'][i%5]}"/>`)}
+ </g>`
+ const shop=(x,y,w,h,c)=>`<g transform="translate(${x} ${y})">
+ <rect width="${w}" height="${h}" fill="${c}"/>
+ <rect width="${w}" height="5" fill="#fff1cf"/>
+ ${times(3,i=>`<g transform="translate(${7+i*(w-9)/3} 12)"><path d="M-2 22V1Q5-6 12 1V22Z" fill="#ffebc8"/><path d="M0 20V2Q5-3 10 2V20Z" fill="#354856"/><path stroke="#b59a74" d="M5 2v18m-5-12h10"/></g>`)}
+ <rect y="39" width="${w}" height="39" fill="#493e41"/>
+ ${times(4,i=>`<rect x="${5+i*(w-7)/4}" y="51" width="${(w-16)/4}" height="19" fill="#f4b966"/>`)}
+ <path d="M-3 47l3-10h${w}l4 10Z" fill="${roof?'#344647':'#c44931'}"/>
+ <path d="M-3 47h${w+7}" stroke="#ffdfa0" stroke-width="4" stroke-dasharray="5 5"/>
+ <path d="M-5 0l8-6h${w-6}l8 6Z" fill="#3f464d"/>
+ ${roof?`<path d="M-10-10Q7-4 19-21h${w-38}Q${w-7}-4 ${w+10}-10L${w} 0H0Z" fill="#29404a"/>`:''}</g>`
+ const main=old?`<g transform="skewY(-6)">${shop(6,66,61,81,'#cc8659')}${shop(65,61,77,86,'#ab5741')}${shop(139,77,61,76,'#dea76c')}</g>
+ <path d="M0 42q94 56 190-5" fill="none" stroke="#534347"/>
+ ${times(11,i=>`<circle cx="${i*18}" cy="${46+Math.sin(i/10*Math.PI)*25-i*.5}" r="${art==='lane'?4:2}" fill="${art==='lane'?'#fe593d':'#ffe59c'}"/>`)}`:
+ `<g transform="translate(${tower?96:26} 0)">
+ <path d="M0 97V17l37-9 21 11v78" fill="${dark}"/>
+ <path d="M0 97V17l37-9v89" fill="${glass}"/>
+ ${times(12,i=>`<path d="M${i*3} ${18-i*.7}V93" stroke="${dark}" stroke-width="1.6"/>`)}
+ ${times(7,i=>`<path d="M0 ${20+i*8}l37-8 19 10" fill="none" stroke="#fff" opacity=".45"/>`)}</g>
+ ${wheel?`<g transform="translate(120 55)"><circle r="40" fill="none" stroke="#fff9eb" stroke-width="3"/>
+ ${times(18,i=>`<g transform="rotate(${i*20})"><path d="M0 0v40" stroke="#fff5d4"/><circle cy="40" r="3.5" fill="#ee765e"/></g>`)}</g>`:''}
+ <path d="M10 132V79l104-29 63 29v53" fill="${dark}"/>
+ <path d="M10 130V79l104-29v80" fill="${glass}"/>
+ ${times(4,i=>`<path d="M9 ${79+13*i}L114 ${50+i*17}l64 ${29-4*i}" fill="none" stroke="#fff3df" stroke-width="4"/>`)}
+ ${times(18,i=>`<path d="M${i*6+10} ${80-i*1.66}V128" stroke="${dark}" opacity=".55" stroke-width="2"/>`)}
+ <path d="M12 124v-15l102-11 63 11v15" fill="#314956"/>
+ ${times(16,i=>`<path d="M${i*10+16} 125v-${12+i%8}" stroke="${i%3?'#ffdb93':accent}" stroke-width="7"/>`)}
+ <path d="M28 100V82l69-16v24Z" fill="${accent}"/>
+ <text transform="translate(62 89) skewY(-12)" text-anchor="middle" fill="white" font-weight="bold" font-family="Arial" font-size="8" letter-spacing=".7">${id===0?'RAFFLES CITY':wheel?'JOY CITY':art==='city'?'CITY WALK':'SHOPPING'}</text>
+ ${art==='globe'?'<circle cx="110" cy="85" r="31" fill="#8dbee4" stroke="white" stroke-width="2"/><ellipse cx="110" cy="85" rx="19" ry="31" fill="none" stroke="white"/><ellipse cx="110" cy="85" ry="17" rx="31" fill="none" stroke="white"/>':''}`
+ return `<svg viewBox="0 0 180 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><linearGradient id="${uid}" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset=".7" stop-color="${cloud}"/></linearGradient></defs>
+ <rect width="180" height="150" fill="url(#${uid})"/><circle cx="${id%2?96:59}" cy="41" r="19" fill="#fff7d0"/>
+ <path fill="#fff" opacity=".8" d="M0 45q3-10 17-8 18-21 36 2 18-1 20 6M119 32q1-5 13-5 17-20 32-3 12-3 16 8"/>
+ ${times(10,i=>`<rect x="${i*20-10}" y="${46+(i*13+id*3)%30}" width="23" height="70" fill="${dark}" opacity=".32"/>`)}
+ <rect y="115" width="180" height="35" fill="#e9ceae"/>${main}
+ <path d="M0 142l180-12v20H0" fill="#a99b94"/><path d="M0 146l180-12" stroke="#fff1d0" stroke-width="2" stroke-dasharray="29 10"/>
+ ${tree(12,132,1.55)}${tree(165,128,1.15)}${tree(180,134,1.9)}
+ ${times(6,i=>`<g transform="translate(${31+i*22} ${127+i%3*4}) scale(${.6+i%3*.15})"><circle cy="-15" r="3" fill="#473940"/><path d="M-2-7l-2 9m5-9 3 9" stroke="#343940" stroke-width="2"/><rect x="-4" y="-12" width="8" height="9" rx="2" fill="${['#f67736','#fff1db','#254488'][i%3]}"/></g>`)}
+ </svg>`
+}</script><script>const $=selector=>document.querySelector(selector)
+const icons={
+ pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
+ heart:'<path d="M12 21S2 15 2 8.7A5.5 5.5 0 0 1 12 5.5a5.5 5.5 0 0 1 10 3.2C22 15 12 21 12 21Z"/>',
+ info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/>',
+ sliders:'<path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>',
+ reset:'<path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7"/>',
+ edit:'<path d="M4 16 17 3l4 4L8 20l-5 1Z M14 6l4 4"/>',
+ clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>',
+ metro:'<rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M5 6h14M9 15h.2m5.6 0h.2M8 19l-2 3m10-3 2 3"/>',
+ taxi:'<path d="m3 11 3-6h12l3 6M2 13q0-2 2-2h16q2 0 2 2v5H2ZM5 18v2m14-2v2M6 14.5h1m10 0h1M2 9h2m16 0h2M10 2h4"/>',
+ walk:'<circle cx="14" cy="4" r="1.7"/><path d="m6 13 1-4 5-2 4 5h3m-7-5-2 7 5 2 1 6m-6-8-2 5-4 2"/>',
+ bike:'<circle cx="5.5" cy="16.5" r="4"/><circle cx="18.5" cy="16.5" r="4"/><path d="m5.5 16.5 4-8h6.5l-4 8H5.5M9 9l3 7M7 6h3m4-2h2l2.5 12.5"/>',
+ sort:'<path d="M6 20V4L2 8m16-4v16l4-4"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',
+ arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+ x:'<path d="m6 6 12 12M6 18 18 6"/>',
+ route:'<circle cx="5" cy="17" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 17h9a3 3 0 1 0 0-6H7a2.5 2.5 0 0 1 0-5h9"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5v-1q0-2-2-2H4q-2 0-2 2v9q0 2 2 2h1"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ star:'<path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z" fill="currentColor"/>'
+}
+const icon=name=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))
+const modal=$('#modal'), content=$('#content')
+let timer
+function notice(text){
+ $('#toast').textContent=text
+ $('#toast').hidden=false
+ clearTimeout(timer)
+ timer=setTimeout(()=>$('#toast').hidden=true,2200)
+}
+function show(title,html){
+ $('#modal-title').textContent=title
+ content.innerHTML=html
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+$('.close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+const badge=i=>`<b class="person p${i}">${'AB'[i]}</b>`
+const who=i=>i?'朋友':'我'</script><script>const {clock,approach,origins}=planner
+let people=planner.initial(),departure=1080,filter='全部',limit=6,results=[],saved=new Set()
+try{saved=new Set(JSON.parse(localStorage.getItem('meet-sh-favorites')||'[]').filter(n=>places.some(p=>p.name===n)))}catch{}
+const tripName=t=>t.mode==='taxi'?'打车':t.parts.length?'地铁':t.access
+function renderPeople(){
+ $('#people').innerHTML=people.map(({origin,mode,access,minutes},i)=>{
+  const choice=(field,val,ico,title,selected)=>`<button data-set="${field}" data-value="${val}" aria-pressed="${selected===val}">${icon(ico)}${title}</button>`
+  return `<section class="person-block p${i}" data-index="${i}">
+    <h3>${badge(i)}${i?'朋友的出发地':'我的出发地'}</h3>
+    <button class="origin" data-set="origin" aria-label="更换${who(i)}的出发地，当前${origin.name}">${icon('pin')}<strong>${origin.name}</strong>${icon('edit')}</button>
+    <div class="option"><span>出行方式</span>${choice('mode','metro','metro','地铁',mode)}${choice('mode','taxi','taxi','打车',mode)}</div>
+    ${mode==='metro'?`<div class="option"><span>前往地铁站</span>${choice('access','步行','walk','步行',access)}${choice('access','骑行','bike','骑行',access)}</div>
+     <button class="adjust" data-set="minutes">到${stationLabel(origin.station)}约 <b>${minutes} 分钟</b>${icon('edit')}</button>`:
+     '<p class="adjust">预计等车 5 分钟，按出发时段估算车速</p>'}
+   </section>`
+ }).join('')
+}
+$('#people').onclick=e=>{
+ const btn=e.target.closest('button')
+ if(!btn)return
+ const i=+btn.closest('section').dataset.index, person=people[i],{set,value}=btn.dataset
+ if(set==='origin')return pickOrigin(i)
+ if(set==='minutes')return adjust(i)
+ if(set==='access' && person.access!==value)person.minutes=approach(person.origin,value)
+ person[set]=value
+ update()
+}
+function pickOrigin(i){
+ show('选择'+who(i)+'的出发地',`<label class="search">${icon('search')}<input id="query" placeholder="搜索上海高校、地铁站或线路" autocomplete="off" aria-label="搜索上海高校、地铁站或线路"></label>
+ <p class="hint">没有找到具体地址？选附近地铁站，再修改到站时间。</p><div class="choices"></div>`)
+ const q=$('#query')
+ function search(){
+  const clean=x=>x.toLowerCase().replace(/[\s（）()·]/g,'')
+  const key=clean(q.value).replace(/地铁站$|站附近$|站$/,'')
+  const score=o=>o.station===key?0:clean(o.name).startsWith(key)?1:2
+  const list=origins.filter(o=>/^\d+号线$/.test(key)?planner.at[o.station].some(n=>n.line===key):clean(o.name+o.aliases+o.station).includes(key)).sort((a,b)=>score(a)-score(b))
+  $('.choices').innerHTML=list.map(o=>`<button data-o="${origins.indexOf(o)}">${icon(o.campus?'pin':'metro')}<span>${o.name}<small>${o.campus?stationLabel(o.station)+' · ':''}${[...new Set(planner.at[o.station].map(n=>n.line))].join(' / ')}</small></span>${o===people[i].origin?icon('check'):''}</button>`).join('')||'<p>没有匹配项，请试试附近站名或校名简称。</p>'
+  $('.choices').scrollTop=0
+ }
+ q.oninput=search
+ q.onkeydown=e=>{if(!e.isComposing && e.key==='Enter')$('.choices button')?.click()}
+ $('.choices').onclick=e=>{
+  const btn=e.target.closest('button')
+  if(!btn)return
+  const person=people[i]
+  person.origin=origins[+btn.dataset.o]
+  person.minutes=approach(person.origin,person.access)
+  modal.close()
+  update()
+ }
+ search()
+ q.focus()
+}
+function adjust(i){
+ const p=people[i]
+ show('调整到站时间',`<form><p>${p.origin.name} → ${stationLabel(p.origin.station)}</p>
+ <label class="duration">${p.access}用时 <input type="number" min="0" max="240" required step="1" value="${p.minutes}"> 分钟</label>
+ <p class="hint">从实际出发位置算到地铁入口，${p.access==='骑行'?'含取车和停车时间，':''}无需包含进站候车时间。</p>
+ <button class="primary">保存并更新</button></form>`)
+ $('form').onsubmit=e=>{e.preventDefault();p.minutes=+$('.duration input').value;modal.close();update()}
+ $('.duration input').select()
+}
+const gapText=g=>g===0?'预计同时到达':'预计相差 '+g+' 分钟'
+const heart=p=>`<button class="heart" data-save="${p.id}" aria-label="${saved.has(p.name)?'取消收藏':'收藏'}${p.name}" aria-pressed="${saved.has(p.name)}">${icon('heart')}</button>`
+function card(r,index){
+ const {place:p,trips,gap}=r
+ return `<article data-detail="${p.id}">
+  <div class="art">${postcard(p)}${index===0?'<span>'+icon('star')+'首选</span>':''}</div>
+  <div class="summary"><div class="title"><h3>${p.name}</h3><span>${p.tag.split(' ')[0]}</span></div>
+   <p class="location">${icon('pin')}${p.district}${p.district==='浦东'?'新区':'区'} · ${stationLabel(p.entries[0][0])}</p>
+   <div class="times">${trips.map((t,i)=>`<div>${badge(i)}<b>${t.total}</b> 分钟 <small>${clock(departure+t.total)} 到</small></div>`).join('')}</div>
+  </div>
+  ${heart(p)}
+  <div class="action"><span class="gap ${gap>5?'late':''}">${icon('clock')}${gapText(gap)}</span>
+  <button class="detail" aria-label="查看${p.name}路线">查看路线 ${icon('arrow')}</button></div>
+ </article>`
+}
+function renderResults(){
+ const sorting=$('#sort').value
+ results=planner.rank(people,departure,filter,sorting)
+ $('#filters').innerHTML=['全部','商场','美食街','街区','美式'].map((s,i)=>`<button data-filter="${s}" aria-pressed="${s===filter}">${['全部','购物商场','美食街','特色街区','美式餐饮'][i]}</button>`).join('')
+ $('#count').textContent=results.length+' 个地点'
+ $('#cards').innerHTML=results.slice(0,limit).map(card).join('')
+ const warning=$('#warning')
+ const night=people.some(p=>p.mode==='metro')&&(departure<360 || departure+results[0].max>=1320)
+ warning.hidden=!night
+ warning.textContent='行程可能接近首末班车时间，请核实当日运营时间，或改选打车。'
+ $('#more').hidden=results.length<=limit
+ $('#more').innerHTML='查看更多地点'+icon('down')
+ $('#num').textContent=saved.size?' ('+saved.size+')':''
+}
+function update(){limit=6; renderPeople();renderResults()}
+$('#filters').onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;limit=6;renderResults()}}
+$('#more').onclick=()=>{limit+=6;renderResults()}
+$('#sort').onchange=()=>{limit=6;renderResults()}
+$('#depart').onchange=e=>{
+ if(!e.target.value){e.target.value=clock(departure);return}
+ departure=e.target.valueAsNumber/60000
+ limit=6
+ renderResults()
+}
+$('#reset').onclick=()=>{
+ people=planner.initial()
+ departure=1080
+ $('#depart').value='18:00'
+ $('#sort').selectedIndex=0
+ filter='全部'
+ update()
+ notice('已恢复默认设置')
+}
+$('#best').onclick=()=>details(results[0])
+$('#saved').onclick=showSaved
+function showSaved(){
+ const list=planner.rank(people,departure).filter(r=>saved.has(r.place.name))
+ show('我的收藏',`<div id="favorites">${list.map(({place:p,gap})=>`<div class="row"><button data-detail="${p.id}"><b>${p.name}</b><small>${gapText(gap)}</small></button>${heart(p)}</div>`).join('')||'<p>还没有收藏。点击地点旁的爱心，就可以把它留在这里。</p>'}</div>`)
+}
+document.addEventListener('click',e=>{
+ const like=e.target.closest('[data-save]')
+ if(like){
+  const p=places[+like.dataset.save]
+  if(saved.has(p.name))saved.delete(p.name)
+  else saved.add(p.name)
+  try{localStorage.setItem('meet-sh-favorites',JSON.stringify([...saved]))}catch{notice('收藏仅在本次打开时有效')}
+  renderResults()
+  if(modal.open && $('#favorites'))showSaved()
+  return
+ }
+ const a=e.target.closest('[data-detail]')
+ if(a)details(planner.rank(people,departure).find(r=>r.place.id===+a.dataset.detail))
+})
+function steps(t,i){
+ if(t.mode==='taxi')return ['等车约 5 分钟',`打车约 ${t.drive} 分钟（${t.peak?'高峰':'平峰'}估算，约 ${t.distance} 公里）`,'下车后步行约 2 分钟']
+ const text=[`${t.access} ${t.minutes} 分钟到${stationLabel(people[i].origin.station)}`]
+ if(t.wait)text.push('进站、候车约 '+t.wait+' 分钟')
+ for(const k of t.parts){
+  if(k.kind==='transfer')text.push(stationLabel(k.station)+'换乘及候车约 '+k.time+' 分钟')
+  else text.push(`${k.line}（往${k.direction}方向）乘 ${k.stops.length-1} 站到${stationLabel(k.stops.at(-1))}，约 ${k.time} 分钟`)
+ }
+ text.push(`从${stationLabel(t.end)}步行约 ${t.walk} 分钟到约定地点`)
+ return text
+}
+function details({place:p,trips,gap}){
+ const eta=t=>clock(departure+t.total)
+ const plan=[p.name+' · '+p.address,clock(departure)+' 一起出发，'+gapText(gap)]
+ const legs=trips.map((t,i)=>{
+  const text=steps(t,i)
+  plan.push('AB'[i]+' '+people[i].origin.name+'，约 '+t.total+' 分钟，预计 '+eta(t)+' 到达\n'+text.join(' → '))
+  return `<section class="leg p${i}"><h3>${badge(i)}${people[i].origin.name}</h3>
+  <strong>${tripName(t)} · ${t.total} 分钟，预计 ${eta(t)} 到达</strong>
+  <ol>${text.map(s=>'<li>'+s+'</li>').join('')}</ol></section>`
+ }).join('')
+ const warning=trips.some(t=>t.mode==='metro' && (departure<360||departure+t.total>=1320))
+ const note=warning?'请先核实首末班车，当前时段可能停运。':'均为离线估算，实际用时以当天导航为准。'
+ plan.push(note)
+ show(p.name,`<p class="address">${icon('pin')}${p.address}</p><p class="hint">${p.tip}</p>
+ <div class="highlight">${clock(departure)} 一起出发 · ${gapText(gap)}${gap?'，'+(trips[0].total<trips[1].total?'A':'B')+' 先到':''}</div>
+ ${legs}<p class="hint">${note}</p>
+ <button class="primary" id="copy">${icon('copy')}复制约饭计划</button>`)
+ $('#copy').onclick=async()=>{
+  const text=plan.join('\n\n')
+  try{
+   await navigator.clipboard.writeText(text)
+   $('#copy').textContent='已复制，可以发给朋友了'
+  }catch{
+   const box=document.createElement('textarea')
+   box.value=text
+   $('#copy').replaceWith(box)
+   box.select()
+  }
+ }
+}
+$('#help').onclick=()=>show('使用说明',`<div class="help">
+ <h3>怎么选出发地？</h3><p>点击出发地，搜索 ${campuses.length} 个校区或 ${Object.keys(METRO.stations).length} 个地铁站。站点附近默认步行 6 分钟，可点铅笔修改。打车按校区或地铁站附近估算。</p>
+ <h3>怎么选见面地点？</h3><p>两人同时出门，分别选择地铁或打车。系统从 ${places.length} 个地点中比较，综合推荐会兼顾到达时间差、较慢一方的用时和换乘次数。只想少等人，选“时间差最小”。</p>
+ <h3>时间有多准？</h3><p>地铁按站序、首末班时刻推算站间用时，加上到站、候车、换乘和末段步行。打车按距离和早晚高峰估算。到达时间按分钟取整，同一分钟到达不保证实际同步。</p>
+ <p>数据来自高德上海地铁站点和上海地铁公开时刻资料。未接入实时路况、首末班校验或营业信息。请在出行前用地图核实。地点配图为示意插画。</p></div>`)
+update()
+
+
+$('#online').onclick=()=>{
+ if(location.origin==='http://127.0.0.1:8373'||location.origin==='http://127.0.0.1:8371')return location.assign('/')
+ show('打开实时规划','<p>请在项目文件夹中双击「启动实时版.cmd」。实时版会在本机打开，支持全国同城地址搜索与当前路线查询。</p><p class="hint">首次使用需在「地图设置」填入高德 Web 服务 Key。此单文件仍可用于离线估算。</p>')
+}</script>
+</body>
+</html>

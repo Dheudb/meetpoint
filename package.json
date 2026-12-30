@@ -1,0 +1,17 @@
+{
+  "name": "meet-in-the-middle-cn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "碰个面 · 同城双人见面规划与地点推荐",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "release": "npm test && node scripts/release.cjs",
+    "start": "node server.cjs",
+    "dev": "node server.cjs --dev",
+    "test": "node tests/live-test.cjs && node tests/dining-test.cjs && node tests/popularity-test.cjs && node tests/check.cjs",
+    "build:offline": "node scripts/build-data.cjs && node scripts/pack.cjs",
+    "build:cities": "node scripts/build-cities.cjs"
+  }
+}

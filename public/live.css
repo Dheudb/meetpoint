@@ -1,0 +1,51 @@
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.nav a{font-size:14px;white-space:nowrap}
+#settings{color:var(--blue)}
+.field{margin:12px 0 0;display:flex;align-items:center;border:1px solid #d9e1ed;border-radius:11px;padding:0 10px;color:var(--accent);gap:6px}
+.field:focus-within,.field.confirmed{border-color:var(--tint);box-shadow:0 0 0 2px var(--pale)}
+.field input{width:0;flex:1;outline:none;border:none;background:transparent;height:44px;color:var(--dark);padding:0;font-weight:600;font-size:14px}
+.field button{height:40px;font-size:14px}
+.selected{margin-top:6px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.departure span{color:var(--muted);font-size:13px;font-weight:400}
+button:disabled{opacity:.65;cursor:wait}
+.intro{background:white;border-radius:18px;border:1px solid var(--line);padding:26px}
+.intro h3{font-size:19px}
+.intro h3 svg{color:var(--blue);width:23px;height:23px}
+.intro p{font-size:15px;color:#586c88;line-height:1.85;margin-top:10px}
+.intro .primary{margin-top:20px;max-width:225px;font-size:15px;height:42px}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.guide{padding:20px 16px;background:white;border-radius:15px;border:1px solid var(--line)}
+.guide .icon{height:25px;width:25px;color:var(--blue);margin-bottom:9px}
+.guide p{font-size:13px;color:var(--muted);margin-top:7px}
+#status{font-size:14px;line-height:1.8;color:#50607c}
+#status:not(:empty){margin-bottom:16px}
+#status button{color:var(--blue);font-weight:600}
+#status.error,#reason{color:#aa4d17}
+#reason{margin:12px 0;font-size:14px}
+#secret{width:100%;padding:12px;border:1px solid #c9d4ec;border-radius:10px;margin:10px 0}
+#remove{color:var(--blue);margin-top:14px}
+.location{overflow-wrap:anywhere;align-items:flex-start}
+.location svg{margin-top:2px}
+.title h3,.leg,.choices button span{overflow-wrap:anywhere}
+.action{justify-content:center;gap:22px}
+.traffic{font-size:13px;color:#536585;margin:8px 0 0;line-height:1.6}
+#cards article:first-child{border-color:#a8c2ff}
+#cards .art span{background:#285dec}
+#cards .action .gap{font-size:13px}
+.loader{border:3px solid #d1ddff;border-top-color:var(--blue);width:24px;height:24px;border-radius:50%;animation:turn .9s linear infinite;margin:0 0 16px}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(max-width:980px){.action{justify-content:space-between}.title h3{padding:0}.summary{padding:0}.guides{gap:9px}.guide{padding:14px 9px}}
+@media(max-width:600px){.intro{padding:18px}.guides{grid-template-columns:1fr}.nav a{font-size:12px}.nav{gap:9px}.field input{font-size:15px}.action{gap:4px}.location{font-size:12px}.guide .icon{float:left;margin-right:12px}.guide p{margin-left:37px}}
+@media(max-width:360px){.nav{gap:5px}.detail{font-size:13px}.times small{font-size:11px}}
+#chooseCity{width:100%;margin-top:16px;padding:10px 12px;border:1px solid #dbe5fb;border-radius:11px;background:#f4f7ff;color:#465b7f;font-size:14px;gap:7px;white-space:nowrap}
+#chooseCity strong{margin-left:auto;overflow:hidden;text-overflow:ellipsis;color:var(--blue)}
+#chooseCity svg{width:16px;color:var(--blue)}
+#chooseCity:hover{border-color:#92b2fc}
+#cityList{height:min(40dvh,340px)}
+#cityList small{margin:0 0 0 auto;flex:none}
+#cityList svg{color:var(--blue)}
+#popular{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:15px}
+#popular button{border-radius:8px;padding:7px 3px;background:#f1f5ff;color:#31548f;font-size:14px}
+#popular button:hover{color:white;background:var(--blue)}
+@media(max-width:460px){.nav .spacer{flex:1;min-width:0}.nav{gap:6px}.nav a{font-size:11px}.nav button{font-size:11px}.brand{font-size:18px}.brand img{width:28px}}
+@media(min-width:781px) and (max-height:910px){aside{position:static}}

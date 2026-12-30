@@ -1,0 +1,10 @@
+// Create a portable HTML without a server, external links or runtime dependencies.
+const fs=require('node:fs')
+process.chdir(require('node:path').join(__dirname,'../public/offline'))
+const read=path=>fs.readFileSync(path,'utf8').replace(/\r\n/g,'\n').trim()
+const packed=read('index.html')
+ .replace(/<link rel="stylesheet" href="(.*?)">/g,(_,src)=>'<style>'+read(src)+'</style>')
+ .replace(/<script src="(.*?)"><\/script>/g,(_,src)=>'<script>'+read(src)+'</script>')
+ .replace(/(href|src)="(.*?\.svg)"/g,(_,attr,src)=>attr+'="data:image/svg+xml;base64,'+fs.readFileSync(src).toString('base64')+'"')
+if(/(?:src|href)="(?!data:)/.test(packed))throw Error('Unresolved asset')
+fs.writeFileSync('../../碰个面.html',packed)

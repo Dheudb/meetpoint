@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碰个面 · 全国同城出行规划</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="live.css"><link rel="stylesheet" href="dining.css">
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><img src="logo.svg" width="43" height="40" alt="">碰个面</div>
+ <span class="city" id="scope"><i data-icon="pin"></i>同城出行</span>
+ <div class="spacer"></div>
+ <button id="example">试用示例</button>
+ <button id="settings"><b id="lamp"></b><span id="connect">地图设置</span></button>
+
+ <button id="help"><i data-icon="info"></i>使用说明</button>
+</div></header>
+<div class="wrap">
+ <section class="hero">
+  <div><h1>同时出发，<em>刚好碰面</em></h1><p>约饭、散步，或是打局台球，找个两人都顺路的地方。</p></div>
+  <img class="sky" alt="" src="skyline.svg">
+ </section>
+ <div id="demoBar" hidden>示例模式 · 固定上海两所学校，地点、价格和路线均为模拟数据。<button id="leaveDemo">退出示例</button></div>
+ <main>
+  <aside>
+   <div class="row"><h2><i data-icon="route"></i>从哪儿出发</h2><button id="reset"><i data-icon="reset"></i>全部重置</button></div>
+   <button id="chooseCity"><i data-icon="pin"></i>见面城市<strong id="cityLabel">上海市</strong><i data-icon="down"></i></button>
+   <div id="people"></div>
+   <p id="lastHint" class="sub"></p>
+  </aside>
+  <section class="prefs" id="prefs">
+   <div class="row"><h2><i data-icon="star"></i>这次想做什么</h2><small>现在一起出发</small></div>
+   <div id="activities"></div>
+   <div id="meal">
+    <div class="row"><b>想吃什么</b><small>选填 · 也可以输入店名</small></div>
+    <div class="pair" id="tastes">
+     <label class="p0"><b class="person p0">A</b><input id="a" maxlength="64" placeholder="我的口味" aria-label="我的口味"></label>
+     <label class="p1"><b class="person p1">B</b><input id="b" maxlength="64" placeholder="朋友的口味" aria-label="朋友的口味"></label>
+    </div>
+    <div class="row quick"><span id="addTo">给 A 添加</span><button id="sameTaste"><i data-icon="copy"></i>两人一样</button></div>
+    <div class="chips" id="flavors"></div>
+    <p class="sub">逗号表示任选。想在同一家吃两样，直接输入「自助烤肉火锅」。</p>
+    <div class="pair">
+     <label>去哪儿吃<select id="venue"><option>购物商场</option><option>美食街</option><option>特色街区</option><option value="全部">商场或街区</option></select></label>
+     <label>口味怎么匹配<select id="mode"><option value="mall">同一地点，各有选择</option><option value="same">同一家店都满足</option><option value="any">满足任意一人</option></select></label>
+    </div>
+    <div class="checks" id="mallOpts"><label><input type="checkbox" id="large" checked>大商场优先</label><label><input type="checkbox" id="nearby">也看商场附近的店</label></div>
+   </div>
+   <div id="play" hidden>
+    <label id="freeLabel">活动或场馆名<input id="custom" type="text" maxlength="32" placeholder="例如 攀岩馆、乒乓球馆、猫咖"></label>
+    <div id="suggestions" class="chips"></div>
+    <div id="tipBox"><h3 id="playTitle"></h3><p class="sub" id="playTip"></p></div>
+    <div id="poolCalc" hidden>
+     <div class="pair"><label>每桌每小时（元）<input id="rate" type="number" step="0.01" min="1" max="5000" placeholder="填已知台费"></label>
+     <label>打多久<select id="hours"><option value="1">1 小时</option><option value="1.5">1.5 小时</option><option value="2" selected>2 小时</option><option value="3">3 小时</option><option value="4">4 小时</option></select></label></div>
+     <p id="estimate" class="sub"></p>
+    </div>
+   </div>
+   <div class="pair basic">
+    <label>人均预算（元）<input id="budget" type="number" inputmode="numeric" min="1" max="3000" placeholder="不限"></label>
+    <label>优先看什么<select id="order"><option>热门优先</option><option>综合推荐</option><option>性价比优先</option><option>时间差最小</option><option>更快碰面</option><option>人均更低</option><option>少走路</option></select></label>
+   </div>
+   <details id="moreOpts">
+    <summary><i data-icon="sliders"></i>更多条件 <span id="advanced"></span><i data-icon="down"></i></summary>
+    <div class="pair"><label>单人最多用时<select id="maxTime"></select></label><label>到达最多相差<select id="gapLimit"></select></label></div>
+    <div class="pair"><label>最低评分<select id="rating"><option value="0">不限</option><option>3.5</option><option>4</option><option>4.5</option></select></label>
+    <label>排除关键词<input id="avoid" maxlength="64" placeholder="用逗号分隔"></label></div>
+    <div class="checks"><label><input type="checkbox" id="strict">有预算时排除价格未知</label><label><input type="checkbox" id="open">仅看当前营业</label></div>
+    <p class="sub">限定评分或营业时段会排除缺少对应数据的地点。排除词只检查名称和标签，无法保证食物无过敏原。</p>
+   </details>
+   <div class="foot"><button id="toStart">设置出发地</button><button id="plan" class="primary"></button><p class="note" id="note"></p></div>
+  </section>
+ </main>
+ <section id="results" hidden>
+   <div class="row heading"><h2>见面推荐 <small id="count"></small></h2>
+    <label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="排序方式"></select><i data-icon="down"></i></label>
+   </div>
+   <div id="status" role="status"></div>
+   <div id="cards" aria-live="polite"></div>
+ </section>
+ <footer>高德地图提供地点与路线数据 · 以北京时间计算 <a href="offline/index.html">上海离线版</a></footer>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-inner">
+ <div class="row"><h2 id="modal-title"></h2><button class="close" aria-label="关闭" autofocus><i data-icon="x"></i></button></div>
+ <div id="content"></div>
+</div></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="shared.js"></script><script src="dining-ui.js"></script><script src="app.js"></script>
+</body></html>
